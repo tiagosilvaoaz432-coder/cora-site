@@ -1,224 +1,263 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CO:RA — Porto Students' Digital Innovation</title>
-  <meta name="description" content="CO:RA — Marketing, estratégia, inovação e soluções digitais. Create Opportunities, Raise Ambitions." />
+  <meta name="description" content="CO:RA — Create Opportunities, Raise Ambitions. Ideias que encontram pessoas. Perspetivas que se tornam projetos. Trabalho que cria valor." />
+  <meta name="theme-color" content="#f7a98e" />
+  <link rel="icon" href="logocurto.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <script>
-    /* Skip do intro só em navegação interna; reload / entrada direta mostram sempre. */
+    document.documentElement.classList.add("js");
+    /* Intro só na entrada direta ou no reload; salta na navegação interna. */
     (function () {
       try {
-        sessionStorage.removeItem("cora-home-intro-seen");
-      } catch (e0) {}
-      var skip = false;
-      try {
-        var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-        var type = nav ? nav.type : "";
-        if (type === "reload") {
-          sessionStorage.removeItem("cora-skip-home-intro");
-        } else if (sessionStorage.getItem("cora-skip-home-intro") === "1") {
-          skip = true;
-        } else if (document.referrer) {
-          var ref = new URL(document.referrer);
-          if (ref.origin === location.origin) skip = true;
-        }
-      } catch (e1) {}
-      if (skip) document.documentElement.classList.add("home-intro-seen");
+        var n = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        var skip = sessionStorage.getItem("cora-skip-intro") === "1";
+        if (n && n.type === "reload") skip = false;
+        else if (!skip && document.referrer && new URL(document.referrer).origin === location.origin) skip = true;
+        if (skip) document.documentElement.classList.add("no-intro");
+        sessionStorage.removeItem("cora-skip-intro");
+      } catch (e) {}
     })();
   </script>
 </head>
-<body>
-  <header class="site-header" data-header>
-    <div class="header-inner">
-      <a href="index.html" class="logo" aria-label="CO:RA — Página inicial">
-        <span class="logo-crop logo-crop--header">
-          <img src="logo-header.svg" alt="" class="logo__img" width="1080" height="424" decoding="async" />
-        </span>
+<body class="is-home">
+
+  <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="hdr" data-header>
+    <div class="hdr__bar">
+      <a href="index.html" class="hdr__logo" aria-label="CO:RA — Home">
+        <img src="logo-header.svg" alt="" width="1080" height="424" decoding="async" />
       </a>
-      <button
-        type="button"
-        class="nav-toggle"
-        data-nav-toggle
-        aria-controls="nav-principal"
-        aria-expanded="false"
-      >
-        <span class="visually-hidden">Abrir menu</span>
-        <span class="nav-toggle__bars" aria-hidden="true"></span>
-      </button>
-      <nav class="nav-main" id="nav-principal" data-nav-main aria-label="Navegação principal">
-        <a href="index.html" class="nav-home" aria-current="page">Home</a>
-        <a href="sobre.html">Sobre Nós</a>
-        <a href="sobre.html#equipa">Equipa</a>
-        <a href="servicos.html">Serviços</a>
-        <a href="projetos.html">Projetos</a>
-        <a href="community.html">Community</a>
-        <a href="recrutamento.html">Recrutamento</a>
-        <a href="contacto.html" class="nav-cta">Contacto</a>
+      <nav class="nav" aria-label="Navegação principal">
+          <a class="nav__link" href="index.html" aria-current="page">Home</a>
+          <div class="nav__item">
+            <a class="nav__link" href="sobre.html">Sobre Nós <svg class="nav__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <div class="nav__sub">
+              <a href="sobre.html#quem-somos">Quem Somos</a>
+              <a href="sobre.html#movimento-junior">Movimento Júnior</a>
+            </div>
+          </div>
+          <a class="nav__link" href="equipa.html">Equipa</a>
+          <div class="nav__item">
+            <a class="nav__link" href="servicos.html">Serviços <svg class="nav__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <div class="nav__sub">
+              <a href="servicos.html#brand-growth">Brand &amp; Growth</a>
+              <a href="servicos.html#digital-solutions">Digital Solutions</a>
+              <a href="servicos.html#business-development">Business Development</a>
+              <a href="servicos.html#startup-innovation">Startup &amp; Innovation</a>
+              <a href="servicos.html#nosso-metodo">O Nosso Método</a>
+            </div>
+          </div>
+          <div class="nav__item">
+            <a class="nav__link" href="projetos.html">Projetos <svg class="nav__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <div class="nav__sub">
+              <a href="projetos.html#foca">CO:RA × FOCA</a>
+            </div>
+          </div>
+          <div class="nav__item">
+            <a class="nav__link" href="community.html">Community <svg class="nav__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <div class="nav__sub">
+              <a href="community.html#community-estudantes">Estudantes</a>
+              <a href="community.html#community-empresas">Empresas</a>
+            </div>
+          </div>
+          <a class="nav__link" href="recrutamento.html">Recrutamento</a>
       </nav>
+      <a class="btn nav__cta" href="contacto.html">Contacto</a>
+      <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><span></span><span></span></button>
     </div>
   </header>
+  <div class="mnav" id="menu-movel" data-mnav aria-hidden="true" inert>
+    <nav aria-label="Menu">
+      <ul class="mnav__list">
+        <li><a class="mnav__link" href="index.html" aria-current="page">Home</a></li>
+        <li><a class="mnav__link" href="sobre.html">Sobre Nós</a></li>
+        <li><a class="mnav__link" href="equipa.html">Equipa</a></li>
+        <li><a class="mnav__link" href="servicos.html">Serviços</a></li>
+        <li><a class="mnav__link" href="projetos.html">Projetos</a></li>
+        <li><a class="mnav__link" href="community.html">Community</a></li>
+        <li><a class="mnav__link" href="recrutamento.html">Recrutamento</a></li>
+      </ul>
+    </nav>
+    <a class="btn mnav__cta" href="contacto.html">Contacto <span class="btn__ico" aria-hidden="true">→</span></a>
+  </div>
 
-  <main class="home-main" data-home id="conteudo-principal">
-    <section class="home-slogan" id="inicio" aria-label="Slogan">
-      <div class="home-intro-gate" data-home-intro-gate aria-hidden="true">
-        <div class="home-intro-gate__panel home-intro-gate__panel--top">
-          <img
-            src="Log%C3%B3tipo%20svg.svg"
-            alt=""
-            class="home-intro-gate__logo"
-            width="1254"
-            height="1254"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-          />
+  <div class="intro" data-intro aria-hidden="true">
+    <div class="intro__top"><span>Porto Students’ Digital Innovation · 2026</span><span>Vision meets reality.</span></div>
+    <canvas class="intro__canvas" data-intro-canvas></canvas>
+    <div class="intro__bottom"><span>Create Opportunities, Raise Ambitions.</span><span class="intro__count" data-count>000</span></div>
+    <div class="intro__bar"></div>
+  </div>
+
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="orb" aria-hidden="true"></div>
+      <div class="hero__top">
+        <div class="wrap">
+          <span class="eyebrow" data-hero style="--i:0">Porto Students’ Digital Innovation · 2026</span>
         </div>
-        <div class="home-intro-gate__panel home-intro-gate__panel--bottom">
-          <img
-            src="Log%C3%B3tipo%20svg.svg"
-            alt=""
-            class="home-intro-gate__logo"
-            width="1254"
-            height="1254"
-            loading="eager"
-            decoding="async"
-          />
-        </div>
-        <canvas
-          class="home-intro-canvas"
-          data-home-intro-canvas
-          aria-hidden="true"
-        ></canvas>
       </div>
-      <div class="home-slogan__inner">
-        <p class="home-slogan__brand">CO:RA</p>
-        <h1 class="home-slogan__title">
-          <span class="home-slogan__word">Vision</span>
-          <span class="home-slogan__word">meets</span>
-          <span class="home-slogan__word home-slogan__word--accent">reality</span>
+      <div class="wrap">
+        <h1 class="mega hero__title" id="hero-title" data-split data-hero-split style="--d:250ms">
+          <span class="l">Vision</span>
+          <span class="l l2">meets</span>
+          <span class="l"><em>reality.</em></span>
         </h1>
-        <p class="home-slogan__lead">Ideias que encontram pessoas. Perspetivas que se tornam projetos. Trabalho que cria valor.</p>
-      </div>
-    </section>
-
-    <section class="home-meaning section-block reveal" aria-labelledby="home-meaning-heading">
-      <div class="home-container">
-        <div class="home-meaning__panel">
-          <span class="home-eyebrow">O significado de CO:RA</span>
-          <h2 id="home-meaning-heading">Create Opportunities, Raise Ambitions.</h2>
-          <p>Criar oportunidades é abrir espaço a novas ideias e ligações. Elevar ambições é dar-lhes direção e condições para crescer. É assim que aproximamos talento universitário de desafios reais.</p>
+        <div class="hero__row">
+          <div>
+            <p class="hero__deck" data-hero style="--i:4">Ideias que encontram pessoas. Perspetivas que se tornam projetos. Trabalho que cria valor.</p>
+            <div class="hero__actions" data-hero style="--i:5">
+              <a class="btn " href="servicos.html" >Descobrir o que fazemos <span class="btn__ico" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="hero__foot" data-hero style="--i:7">
+          <span>Da ideia à concretização.</span>
+          <span class="hero__scroll">Desliza para descobrir <i>↓</i></span>
         </div>
       </div>
     </section>
 
-    <section class="home-intro section-block reveal" aria-labelledby="home-intro-heading">
-      <div class="home-container intro-editorial">
+
+    <section class="sec sec--cream" aria-labelledby="significado">
+      <div class="wrap meaning__grid">
+        <p class="eyebrow" id="significado" data-reveal>O significado de CO:RA</p>
         <div>
-          <span class="home-eyebrow home-eyebrow--dark">01 / QUEM SOMOS</span>
-          <h2 id="home-intro-heading">Onde as ideias<br /><span class="accent-dark">ganham forma.</span></h2>
+          <h2 class="h2" data-split>Create Opportunities, <em>Raise Ambitions.</em></h2>
+          <p class="meaning__text" data-reveal style="--i:2">Criar oportunidades é abrir espaço a novas ideias e ligações. Elevar ambições é dar-lhes direção para crescer.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="sec sec--tight" aria-label="Vídeo institucional">
+      <div class="wrap">
+        <div class="vcard" data-video>
+          <video class="vcard__video" src="media/cora-video.mp4" preload="metadata" muted playsinline aria-label="Vídeo institucional da CO:RA"></video>
+          <div class="vcard__cover" aria-hidden="true">
+            <img src="logo-header.svg" alt="" width="1080" height="424" />
+          </div>
+          <div class="vcard__controls">
+            <button class="vcard__btn" type="button" data-video-toggle aria-label="Reproduzir vídeo">
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+            </button>
+            <button class="vcard__btn" type="button" data-video-sound aria-label="Ativar som">
+              <svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+              <svg class="i-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="ponto-partida">
+      <div class="wrap intro-ed">
         <div>
-          <p class="intro-quote">Na CO:RA, novas perspetivas ganham estrutura e tornam-se soluções concretas. Juntamos estudantes de várias áreas para desenvolver projetos de marketing, inovação, negócio e soluções digitais com organizações reais.</p>
+          <p class="eyebrow" data-reveal>01 / O nosso ponto de partida</p>
+          <h2 class="h2" id="ponto-partida" style="margin-top:1.25rem" data-split>Onde as ideias <em>ganham forma.</em></h2>
+          <p class="intro-ed__quote" data-reveal style="--i:2">Na CO:RA, novas perspetivas ganham estrutura e tornam-se soluções concretas. Juntamos estudantes de várias áreas em projetos de marketing, inovação, negócio e soluções digitais.</p>
+        </div>
+        <figure class="pic " data-reveal><img src="images/fotos/sessao-de-trabalho.jpg" alt="Estudantes da CO:RA numa sessão de trabalho em sala" width="1600" height="1066" loading="lazy" decoding="async" /></figure>
+      </div>
+    </section>
+
+    <section class="sec sec--grey sheet" aria-labelledby="areas-title">
+      <div class="wrap">
+        <div class="sec-head sec-head--split">
+          <div>
+            <p class="eyebrow" data-reveal>O que fazemos / Serviços</p>
+            <h2 class="h2" id="areas-title" style="margin-top:1.5rem" data-split>Quatro áreas. <em>Uma forma de avançar.</em></h2>
+          </div>
+          <p class="lead" data-reveal style="--i:2">Combinamos marketing, tecnologia, investigação e inovação conforme o desafio.</p>
+        </div>
+        <ul class="areas" data-stagger>
+          <li data-reveal><a class="areas__row" href="servicos.html#brand-growth">
+            <span class="areas__num">01</span>
+            <span class="areas__name">Brand <span class="amp">&amp;</span> Growth</span>
+            <span class="areas__tag">Identidade, conteúdo e presença.</span>
+            <span class="areas__arrow" aria-hidden="true">→</span>
+          </a></li>
+          <li data-reveal><a class="areas__row" href="servicos.html#digital-solutions">
+            <span class="areas__num">02</span>
+            <span class="areas__name">Digital Solutions</span>
+            <span class="areas__tag">Tecnologia ao serviço de cada desafio.</span>
+            <span class="areas__arrow" aria-hidden="true">→</span>
+          </a></li>
+          <li data-reveal><a class="areas__row" href="servicos.html#business-development">
+            <span class="areas__num">03</span>
+            <span class="areas__name">Business Development</span>
+            <span class="areas__tag">Compreender antes de decidir.</span>
+            <span class="areas__arrow" aria-hidden="true">→</span>
+          </a></li>
+          <li data-reveal><a class="areas__row" href="servicos.html#startup-innovation">
+            <span class="areas__num">04</span>
+            <span class="areas__name">Startup <span class="amp">&amp;</span> Innovation</span>
+            <span class="areas__tag">Dar estrutura ao início.</span>
+            <span class="areas__arrow" aria-hidden="true">→</span>
+          </a></li>
+        </ul>
+        <div class="areas-foot" data-reveal>
+          <a class="btn btn--light" href="servicos.html" >Descobrir o que fazemos <span class="btn__ico" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
 
-    <section class="home-paths-v7 section-block" aria-label="Descobrir a CO:RA">
-      <div class="home-container">
-        <div class="home-section-top reveal">
-          <span class="home-eyebrow home-eyebrow--dark">02 / POR ONDE COMEÇAR</span>
-          <p>Escolhe o caminho que mais se aplica a ti.</p>
+    <section class="sec sec--peach sheet" aria-labelledby="comunidade-title">
+      <div class="wrap join">
+        <div>
+          <p class="eyebrow" data-reveal>04 / CO:RA Community</p>
+          <h2 class="h2" id="comunidade-title" style="margin-top:1.25rem" data-split>O talento cresce <em>em comunidade.</em></h2>
+          <p class="lead join__text" data-reveal style="--i:2">Experiências para estudantes. Talento emergente para organizações.</p>
+          <div class="join__cta" data-reveal style="--i:3"><a class="btn btn--light" href="community.html" >Conhecer a CO:RA Community <span class="btn__ico" aria-hidden="true">→</span></a></div>
         </div>
-        <div class="path-grid">
-          <a class="path-card reveal" href="servicos.html">
-            <span>01 / ORGANIZAÇÕES</span>
-            <h3>Tenho um desafio.<br />Procuro soluções.</h3>
-            <p>Marketing, tecnologia, investigação e inovação, com uma equipa à medida de cada desafio.</p>
-            <em class="path-card__cta">Ver serviços <b aria-hidden="true">→</b></em>
-          </a>
-          <a class="path-card path-accent reveal" href="community.html#community-empresas">
-            <span>02 / EMPRESAS &amp; TALENTO</span>
-            <h3>Quero descobrir<br />novos perfis.</h3>
-            <p>Conhece a vertente empresarial da Community e o futuro Talent Portal.</p>
-            <em class="path-card__cta">Conhecer o Talent Portal <b aria-hidden="true">→</b></em>
-          </a>
-          <a class="path-card reveal" href="community.html#community-estudantes">
-            <span>03 / ESTUDANTES</span>
-            <h3>Quero fazer<br />parte.</h3>
-            <p>Experiências, iniciativas e oportunidades para além da sala de aula.</p>
-            <em class="path-card__cta">Ver como participar <b aria-hidden="true">→</b></em>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="home-expertise section-block" aria-labelledby="home-expertise-heading">
-      <div class="home-container">
-        <div class="home-section-top reveal">
-          <span class="home-eyebrow home-eyebrow--dark">03 / QUATRO ÁREAS, UMA EQUIPA</span>
-        </div>
-        <h2 id="home-expertise-heading" class="reveal">Do conceito<br />à concretização<span class="accent-dark">.</span></h2>
-        <div class="expertise-list">
-          <a class="reveal" href="servicos.html#brand-growth"><span>01</span><strong>Brand &amp; Growth</strong><small>Marca, marketing, comunicação e crescimento</small><b>↗</b></a>
-          <a class="reveal" href="servicos.html#digital-solutions"><span>02</span><strong>Digital Solutions</strong><small>Websites, sistemas, dados e automação</small><b>↗</b></a>
-          <a class="reveal" href="servicos.html#business-development"><span>03</span><strong>Business Development</strong><small>Investigação, mercado e oportunidades</small><b>↗</b></a>
-          <a class="reveal" href="servicos.html#startup-innovation"><span>04</span><strong>Startup &amp; Innovation</strong><small>Validação, lançamento e novas ideias</small><b>↗</b></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="home-join section-block" aria-labelledby="home-join-heading">
-      <div class="home-container home-join-inner">
-        <div class="reveal">
-          <span class="home-eyebrow">04 / CO:RA COMMUNITY</span>
-          <h2 id="home-join-heading">O talento cresce<br />em comunidade<span>.</span></h2>
-          <p>Desenvolvimento para estudantes, acesso a talento emergente para organizações. Um ecossistema que aproxima a universidade do mercado.</p>
-        </div>
-        <div class="join-options reveal">
-          <a href="community.html">Conhecer a CO:RA Community <b>↗</b></a>
-        </div>
+        <figure class="pic " data-reveal><img src="images/fotos/fotografia-parede.jpg" alt="Membros da CO:RA durante uma sessão fotográfica" width="1600" height="1066" loading="lazy" decoding="async" /></figure>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-sheen" aria-hidden="true"></div>
-    <div class="footer-main">
-      <div class="footer-brand">
-        <img class="footer-brand__word" src="logocurto.png" alt="CO:RA" width="195" height="186" decoding="async" />
-        <p class="footer-brand__line">Porto Students' Digital Innovation</p>
-        <p class="footer-brand__tag">Create Opportunities, Raise Ambitions.</p>
-      </div>
-      <nav class="footer-nav" aria-labelledby="footer-nav-heading">
-        <div class="footer-nav__title-wrap">
-          <h2 id="footer-nav-heading" class="footer-heading">Mapa</h2>
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="ftr__cta">
+        <div>
+          <h2 class="h2" data-split>Vamos <em>conversar?</em></h2>
+          <p data-reveal>Conta-nos o teu desafio.</p>
         </div>
-        <ul class="footer-nav__list">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="sobre.html">Sobre Nós</a></li>
-          <li><a href="sobre.html#equipa">Equipa</a></li>
-          <li><a href="servicos.html">Serviços</a></li>
-          <li><a href="projetos.html">Projetos</a></li>
-          <li><a href="community.html">Community</a></li>
-          <li><a href="recrutamento.html">Recrutamento</a></li>
-          <li><a href="contacto.html">Contacto</a></li>
-        </ul>
-      </nav>
-      <div class="footer-cta">
-        <h2 id="footer-cta-heading" class="footer-heading">Vamos começar?</h2>
-        <p class="footer-cta__copy">Conta-nos o teu desafio.</p>
-        <a href="contacto.html" class="footer-cta__btn">Agendar reunião</a>
+        <a class="btn btn--peach" href="contacto.html">Contactar <span class="btn__ico" aria-hidden="true">→</span></a>
+      </div>
+      <div class="ftr__grid">
+        <a class="ftr__brand" href="index.html" aria-label="CO:RA — Home">
+          <img src="logocurto.png" alt="" width="195" height="186" loading="lazy" decoding="async" />
+          <strong>Create Opportunities, Raise Ambitions.</strong>
+          <small>Porto Students' Digital Innovation</small>
+        </a>
+        <nav class="ftr__nav" aria-labelledby="ftr-explorar">
+          <h2 id="ftr-explorar">Explorar</h2>
+          <ul>
+            <li><a class="link-line" href="index.html">Home</a></li>
+            <li><a class="link-line" href="sobre.html">Sobre Nós</a></li>
+            <li><a class="link-line" href="equipa.html">Equipa</a></li>
+            <li><a class="link-line" href="servicos.html">Serviços</a></li>
+            <li><a class="link-line" href="projetos.html">Projetos</a></li>
+            <li><a class="link-line" href="community.html">Community</a></li>
+            <li><a class="link-line" href="recrutamento.html">Recrutamento</a></li>
+            <li><a class="link-line" href="contacto.html">Contacto</a></li>
+          </ul>
+        </nav>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p class="footer-copy">© 2026 CO:RA · Universidade Católica Portuguesa</p>
+    <div class="wrap ftr__bottom">
+      <small>© 2026 CO:RA. Todos os direitos reservados.</small>
+      <button class="ftr__top" type="button" data-top aria-label="Voltar ao topo">↑</button>
     </div>
   </footer>
+  <script src="js/i18n-en.js" defer></script>
+  <script src="js/i18n.js" defer></script>
   <script src="js/site.js" defer></script>
 </body>
 </html>

@@ -1,129 +1,183 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Projetos — CO:RA</title>
-  <meta name="description" content="Ideias que saem do papel. Os projetos CO:RA mostram como trabalhamos com organizações: do desafio à entrega." />
+  <meta name="description" content="Ideias que saem do papel. Conhece o projeto CO:RA × FOCA." />
+  <meta name="theme-color" content="#f7a98e" />
+  <link rel="icon" href="logocurto.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <script>document.documentElement.classList.add("js");</script>
 </head>
-<body>
-  <header class="site-header" data-header>
-    <div class="header-inner">
-      <a href="index.html" class="logo" aria-label="CO:RA — Página inicial">
-        <span class="logo-crop logo-crop--header">
-          <img src="logo-header.svg" alt="" class="logo__img" width="1080" height="424" decoding="async" />
-        </span>
+<body class="">
+
+  <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="hdr" data-header>
+    <div class="hdr__bar">
+      <a href="index.html" class="hdr__logo" aria-label="CO:RA — Home">
+        <img src="logo-header.svg" alt="" width="1080" height="424" decoding="async" />
       </a>
-      <button
-        type="button"
-        class="nav-toggle"
-        data-nav-toggle
-        aria-controls="nav-principal"
-        aria-expanded="false"
-      >
-        <span class="visually-hidden">Abrir menu</span>
-        <span class="nav-toggle__bars" aria-hidden="true"></span>
-      </button>
-      <nav class="nav-main" id="nav-principal" data-nav-main aria-label="Navegação principal">
-        <a href="index.html" class="nav-home">Home</a>
-        <a href="sobre.html">Sobre Nós</a>
-        <a href="sobre.html#equipa">Equipa</a>
-        <a href="servicos.html">Serviços</a>
-        <a href="projetos.html" aria-current="page">Projetos</a>
-        <a href="community.html">Community</a>
-        <a href="recrutamento.html">Recrutamento</a>
-        <a href="contacto.html" class="nav-cta">Contacto</a>
+      <nav class="nav" aria-label="Navegação principal">
+          <a class="nav__link" href="index.html">Home</a>
+          <div class="nav__item">
+            <a class="nav__link" href="sobre.html">Sobre Nós <svg class="nav__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <div class="nav__sub">
+              <a href="sobre.html#quem-somos">Quem Somos</a>
+              <a href="sobre.html#movimento-junior">Movimento Júnior</a>
+            </div>
+          </div>
+          <a class="nav__link" href="equipa.html">Equipa</a>
+          <div class="nav__item">
+            <a class="nav__link" href="servicos.html">Serviços <svg class="nav__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <div class="nav__sub">
+              <a href="servicos.html#brand-growth">Brand &amp; Growth</a>
+              <a href="servicos.html#digital-solutions">Digital Solutions</a>
+              <a href="servicos.html#business-development">Business Development</a>
+              <a href="servicos.html#startup-innovation">Startup &amp; Innovation</a>
+              <a href="servicos.html#nosso-metodo">O Nosso Método</a>
+            </div>
+          </div>
+          <div class="nav__item">
+            <a class="nav__link" href="projetos.html" aria-current="page">Projetos <svg class="nav__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <div class="nav__sub">
+              <a href="projetos.html#foca">CO:RA × FOCA</a>
+            </div>
+          </div>
+          <div class="nav__item">
+            <a class="nav__link" href="community.html">Community <svg class="nav__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <div class="nav__sub">
+              <a href="community.html#community-estudantes">Estudantes</a>
+              <a href="community.html#community-empresas">Empresas</a>
+            </div>
+          </div>
+          <a class="nav__link" href="recrutamento.html">Recrutamento</a>
       </nav>
+      <a class="btn nav__cta" href="contacto.html">Contacto</a>
+      <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><span></span><span></span></button>
     </div>
   </header>
+  <div class="mnav" id="menu-movel" data-mnav aria-hidden="true" inert>
+    <nav aria-label="Menu">
+      <ul class="mnav__list">
+        <li><a class="mnav__link" href="index.html">Home</a></li>
+        <li><a class="mnav__link" href="sobre.html">Sobre Nós</a></li>
+        <li><a class="mnav__link" href="equipa.html">Equipa</a></li>
+        <li><a class="mnav__link" href="servicos.html">Serviços</a></li>
+        <li><a class="mnav__link" href="projetos.html" aria-current="page">Projetos</a></li>
+        <li><a class="mnav__link" href="community.html">Community</a></li>
+        <li><a class="mnav__link" href="recrutamento.html">Recrutamento</a></li>
+      </ul>
+    </nav>
+    <a class="btn mnav__cta" href="contacto.html">Contacto <span class="btn__ico" aria-hidden="true">→</span></a>
+  </div>
 
-  <main class="page-projetos page-editorial" id="projetos">
-    <header class="page-hero sobre-hero editorial-hero">
-      <p class="sobre-hero__eyebrow">Projetos</p>
-      <h1 class="sobre-hero__title">Ideias que saem do papel.</h1>
-      <p class="lead sobre-hero__lead">
-        Os nossos projetos mostram como trabalhamos: perceber o desafio, construir a resposta e entregar em conjunto com cada organização.
-      </p>
-      <span class="sobre-hero__rule" aria-hidden="true"></span>
+  <main id="conteudo">
+    
+    <header class="phero">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Projetos</p>
+        <div class="phero__body">
+          <h1 class="title phero__title" data-split>Ideias que <em>saem do papel.</em></h1>
+          <div data-reveal style="--i:3">
+            <p class="lead">Perceber o desafio, construir a resposta e entregar em conjunto com cada organização.</p>
+            
+          </div>
+        </div>
+      </div>
     </header>
 
-    <section class="projetos-feature reveal" aria-labelledby="projeto-foca-title">
-      <div class="projetos-feature__copy">
-        <span class="service-label">Projeto em desenvolvimento</span>
-        <h2 id="projeto-foca-title">CO:RA × FOCA</h2>
-        <p>Uma colaboração entre a CO:RA e a FOCA para aplicar competências estudantis a um desafio concreto.</p>
-      </div>
-      <div class="projetos-feature__visual" aria-hidden="true">
-        <span>Identidade visual do projeto</span>
-        <small>Em breve</small>
+    <section class="sec" id="foca" aria-labelledby="foca-title">
+      <div class="wrap feature">
+        <div class="feature__copy">
+          <span class="pill" data-reveal>Projeto em desenvolvimento</span>
+          <h2 class="h2 feature__name" id="foca-title" data-split>CO:RA × FOCA</h2>
+          <p data-reveal style="--i:2">Um projeto de colaboração entre a CO:RA e a FOCA, pensado para aplicar competências estudantis a um desafio concreto.</p>
+        </div>
+        <div class="feature__visual" data-reveal="scale" aria-hidden="true">
+          <div class="feature__stack">
+            <img class="feature__cora" src="logocurto.png" alt="" width="195" height="186" loading="lazy" />
+            <svg class="feature__x" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+            <svg class="feature__foca" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 415 258" fill="none" stroke="#000" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"><path vector-effect="non-scaling-stroke" d="M241.0 8.0C232.3 9.3 216.2 14.3 209.0 17.0C201.8 19.7 199.5 20.8 198.0 24.0C196.5 27.2 195.7 30.3 200.0 36.0C204.3 41.7 219.3 52.8 224.0 58.0C228.7 63.2 226.3 60.0 228.0 67.0C229.7 74.0 233.0 91.7 234.0 100.0C235.0 108.3 235.0 112.7 234.0 117.0C233.0 121.3 237.2 118.0 228.0 126.0C218.8 134.0 196.7 154.3 179.0 165.0C161.3 175.7 133.8 186.0 122.0 190.0C110.2 194.0 111.7 190.3 108.0 189.0C104.3 187.7 104.8 189.2 100.0 182.0C95.2 174.8 84.7 153.0 79.0 146.0C73.3 139.0 70.3 140.8 66.0 140.0C61.7 139.2 57.8 138.8 53.0 141.0C48.2 143.2 40.8 148.7 37.0 153.0C33.2 157.3 28.0 162.3 30.0 167.0C32.0 171.7 42.3 174.5 49.0 181.0C55.7 187.5 75.0 199.5 70.0 206.0C65.0 212.5 29.3 216.5 19.0 220.0C8.7 223.5 9.8 224.7 8.0 227.0C6.2 229.3 2.8 230.2 8.0 234.0C13.2 237.8 32.3 247.5 39.0 250.0C45.7 252.5 42.7 251.3 48.0 249.0C53.3 246.7 63.5 238.8 71.0 236.0C78.5 233.2 66.2 231.2 93.0 232.0C119.8 232.8 202.5 240.5 232.0 241.0C261.5 241.5 257.7 238.8 270.0 235.0C282.3 231.2 297.7 221.0 306.0 218.0C314.3 215.0 313.8 215.7 320.0 217.0C326.2 218.3 337.2 224.7 343.0 226.0C348.8 227.3 351.5 224.3 355.0 225.0C358.5 225.7 356.2 228.2 364.0 230.0C371.8 231.8 394.8 236.3 402.0 236.0C409.2 235.7 407.0 232.3 407.0 228.0C407.0 223.7 410.7 217.8 402.0 210.0C393.3 202.2 364.7 188.0 355.0 181.0C345.3 174.0 347.3 181.3 344.0 168.0C340.7 154.7 339.8 119.0 335.0 101.0C330.2 83.0 324.7 74.0 315.0 60.0C305.3 46.0 286.0 25.5 277.0 17.0C268.0 8.5 267.0 10.5 261.0 9.0C255.0 7.5 249.7 6.7 241.0 8.0Z"/></svg>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="projetos-blocks" aria-label="Etapas do projeto">
-      <article class="projetos-block reveal">
-        <h3>01. O desafio</h3>
-        <p>Em breve.</p>
-      </article>
-      <article class="projetos-block reveal">
-        <h3>02. A abordagem</h3>
-        <p>Em breve.</p>
-      </article>
-      <article class="projetos-block reveal">
-        <h3>03. O desenvolvimento</h3>
-        <p>Em breve.</p>
-      </article>
-      <article class="projetos-block reveal">
-        <h3>04. O resultado</h3>
-        <p>Em breve.</p>
-      </article>
-      <article class="projetos-block reveal">
-        <h3>05. Galeria do projeto</h3>
-        <p>Em breve.</p>
-      </article>
+    <section class="sec sec--cream sheet" aria-label="Detalhes do projeto CO:RA × FOCA" style="padding-top:clamp(3rem,6vw,5rem)">
+      <div class="wrap stages">
+        
+        <article class="stage">
+          <div class="stage__side">
+            <span class="stage__num mega">01</span>
+            <span class="stage__of">01 / 03</span>
+            <h3 class="h3">O Desafio</h3>
+          </div>
+          <p class="stage__body" data-reveal>A FOCA precisava de se registar como Organização Não Governamental de Ambiente (ONGA) junto da Agência Portuguesa do Ambiente. O desafio: rever todo o histórico documental e garantir que cumpria a lei, sem perder o estatuto de associação juvenil.</p>
+        </article>
+        <article class="stage">
+          <div class="stage__side">
+            <span class="stage__num mega">02</span>
+            <span class="stage__of">02 / 03</span>
+            <h3 class="h3">A Abordagem</h3>
+          </div>
+          <p class="stage__body" data-reveal>Auditámos os documentos e as atas da associação, esclarecemos dúvidas junto do IPDJ e da FAJDP e estudámos a legislação e casos de referência. No fim, definimos um plano para uma transição sem imprevistos.</p>
+        </article>
+        <article class="stage">
+          <div class="stage__side">
+            <span class="stage__num mega">03</span>
+            <span class="stage__of">03 / 03</span>
+            <h3 class="h3">O Desenvolvimento</h3>
+          </div>
+          <p class="stage__body" data-reveal>Reunimos toda a documentação exigida pela APA, preparámos a minuta do Termo de Posse e compilámos um dossiê completo para acompanhar o requerimento formal.</p>
+        </article>
+        <div data-reveal style="padding-top:2rem">
+          <a class="btn " href="contacto.html" >Falar sobre um projeto <span class="btn__ico" aria-hidden="true">→</span></a>
+        </div>
+      </div>
     </section>
-
-    <p class="projetos-cta reveal">
-      <a class="btn editorial-btn" href="contacto.html">Falar sobre um projeto →</a>
-    </p>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-sheen" aria-hidden="true"></div>
-    <div class="footer-main">
-      <div class="footer-brand">
-        <img class="footer-brand__word" src="logocurto.png" alt="CO:RA" width="195" height="186" decoding="async" />
-        <p class="footer-brand__line">Porto Students' Digital Innovation</p>
-        <p class="footer-brand__tag">Create Opportunities, Raise Ambitions.</p>
-      </div>
-      <nav class="footer-nav" aria-labelledby="footer-nav-heading">
-        <div class="footer-nav__title-wrap">
-          <h2 id="footer-nav-heading" class="footer-heading">Mapa</h2>
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="ftr__cta">
+        <div>
+          <h2 class="h2" data-split>Vamos <em>conversar?</em></h2>
+          <p data-reveal>Conta-nos o teu desafio.</p>
         </div>
-        <ul class="footer-nav__list">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="sobre.html">Sobre Nós</a></li>
-          <li><a href="sobre.html#equipa">Equipa</a></li>
-          <li><a href="servicos.html">Serviços</a></li>
-          <li><a href="projetos.html">Projetos</a></li>
-          <li><a href="community.html">Community</a></li>
-          <li><a href="recrutamento.html">Recrutamento</a></li>
-          <li><a href="contacto.html">Contacto</a></li>
-        </ul>
-      </nav>
-      <div class="footer-cta">
-        <h2 id="footer-cta-heading" class="footer-heading">Vamos começar?</h2>
-        <p class="footer-cta__copy">Conta-nos o teu desafio.</p>
-        <a href="contacto.html" class="footer-cta__btn">Agendar reunião</a>
+        <a class="btn btn--peach" href="contacto.html">Contactar <span class="btn__ico" aria-hidden="true">→</span></a>
+      </div>
+      <div class="ftr__grid">
+        <a class="ftr__brand" href="index.html" aria-label="CO:RA — Home">
+          <img src="logocurto.png" alt="" width="195" height="186" loading="lazy" decoding="async" />
+          <strong>Create Opportunities, Raise Ambitions.</strong>
+          <small>Porto Students' Digital Innovation</small>
+        </a>
+        <nav class="ftr__nav" aria-labelledby="ftr-explorar">
+          <h2 id="ftr-explorar">Explorar</h2>
+          <ul>
+            <li><a class="link-line" href="index.html">Home</a></li>
+            <li><a class="link-line" href="sobre.html">Sobre Nós</a></li>
+            <li><a class="link-line" href="equipa.html">Equipa</a></li>
+            <li><a class="link-line" href="servicos.html">Serviços</a></li>
+            <li><a class="link-line" href="projetos.html">Projetos</a></li>
+            <li><a class="link-line" href="community.html">Community</a></li>
+            <li><a class="link-line" href="recrutamento.html">Recrutamento</a></li>
+            <li><a class="link-line" href="contacto.html">Contacto</a></li>
+          </ul>
+        </nav>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p class="footer-copy">© 2026 CO:RA · Universidade Católica Portuguesa</p>
+    <div class="wrap ftr__bottom">
+      <small>© 2026 CO:RA. Todos os direitos reservados.</small>
+      <button class="ftr__top" type="button" data-top aria-label="Voltar ao topo">↑</button>
     </div>
   </footer>
+  <script src="js/i18n-en.js" defer></script>
+  <script src="js/i18n.js" defer></script>
   <script src="js/site.js" defer></script>
 </body>
 </html>

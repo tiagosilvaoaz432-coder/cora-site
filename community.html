@@ -1,165 +1,223 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CO:RA Community — CO:RA</title>
-  <meta name="description" content="A CO:RA Community liga estudantes, equipas e organizações através de experiências, aprendizagem e oportunidades profissionais." />
+  <meta name="description" content="A CO:RA Community aproxima estudantes e organizações através de experiências, aprendizagem e oportunidades." />
+  <meta name="theme-color" content="#f7a98e" />
+  <link rel="icon" href="logocurto.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <script>document.documentElement.classList.add("js");</script>
 </head>
-<body>
-  <header class="site-header" data-header>
-    <div class="header-inner">
-      <a href="index.html" class="logo" aria-label="CO:RA — Página inicial">
-        <span class="logo-crop logo-crop--header">
-          <img src="logo-header.svg" alt="" class="logo__img" width="1080" height="424" decoding="async" />
-        </span>
+<body class="">
+
+  <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="hdr" data-header>
+    <div class="hdr__bar">
+      <a href="index.html" class="hdr__logo" aria-label="CO:RA — Home">
+        <img src="logo-header.svg" alt="" width="1080" height="424" decoding="async" />
       </a>
-      <button
-        type="button"
-        class="nav-toggle"
-        data-nav-toggle
-        aria-controls="nav-principal"
-        aria-expanded="false"
-      >
-        <span class="visually-hidden">Abrir menu</span>
-        <span class="nav-toggle__bars" aria-hidden="true"></span>
-      </button>
-      <nav class="nav-main" id="nav-principal" data-nav-main aria-label="Navegação principal">
-        <a href="index.html" class="nav-home">Home</a>
-        <a href="sobre.html">Sobre Nós</a>
-        <a href="sobre.html#equipa">Equipa</a>
-        <a href="servicos.html">Serviços</a>
-        <a href="projetos.html">Projetos</a>
-        <a href="community.html" aria-current="page">Community</a>
-        <a href="recrutamento.html">Recrutamento</a>
-        <a href="contacto.html" class="nav-cta">Contacto</a>
+      <nav class="nav" aria-label="Navegação principal">
+          <a class="nav__link" href="index.html">Home</a>
+          <div class="nav__item">
+            <a class="nav__link" href="sobre.html">Sobre Nós <svg class="nav__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <div class="nav__sub">
+              <a href="sobre.html#quem-somos">Quem Somos</a>
+              <a href="sobre.html#movimento-junior">Movimento Júnior</a>
+            </div>
+          </div>
+          <a class="nav__link" href="equipa.html">Equipa</a>
+          <div class="nav__item">
+            <a class="nav__link" href="servicos.html">Serviços <svg class="nav__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <div class="nav__sub">
+              <a href="servicos.html#brand-growth">Brand &amp; Growth</a>
+              <a href="servicos.html#digital-solutions">Digital Solutions</a>
+              <a href="servicos.html#business-development">Business Development</a>
+              <a href="servicos.html#startup-innovation">Startup &amp; Innovation</a>
+              <a href="servicos.html#nosso-metodo">O Nosso Método</a>
+            </div>
+          </div>
+          <div class="nav__item">
+            <a class="nav__link" href="projetos.html">Projetos <svg class="nav__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <div class="nav__sub">
+              <a href="projetos.html#foca">CO:RA × FOCA</a>
+            </div>
+          </div>
+          <div class="nav__item">
+            <a class="nav__link" href="community.html" aria-current="page">Community <svg class="nav__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <div class="nav__sub">
+              <a href="community.html#community-estudantes">Estudantes</a>
+              <a href="community.html#community-empresas">Empresas</a>
+            </div>
+          </div>
+          <a class="nav__link" href="recrutamento.html">Recrutamento</a>
       </nav>
+      <a class="btn nav__cta" href="contacto.html">Contacto</a>
+      <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><span></span><span></span></button>
     </div>
   </header>
+  <div class="mnav" id="menu-movel" data-mnav aria-hidden="true" inert>
+    <nav aria-label="Menu">
+      <ul class="mnav__list">
+        <li><a class="mnav__link" href="index.html">Home</a></li>
+        <li><a class="mnav__link" href="sobre.html">Sobre Nós</a></li>
+        <li><a class="mnav__link" href="equipa.html">Equipa</a></li>
+        <li><a class="mnav__link" href="servicos.html">Serviços</a></li>
+        <li><a class="mnav__link" href="projetos.html">Projetos</a></li>
+        <li><a class="mnav__link" href="community.html" aria-current="page">Community</a></li>
+        <li><a class="mnav__link" href="recrutamento.html">Recrutamento</a></li>
+      </ul>
+    </nav>
+    <a class="btn mnav__cta" href="contacto.html">Contacto <span class="btn__ico" aria-hidden="true">→</span></a>
+  </div>
 
-  <main class="page-community" id="community">
-    <section class="community-section">
-      <div class="community-container">
-        <span class="community-eyebrow">CO:RA COMMUNITY / UM ECOSSISTEMA, DUAS PORTAS</span>
-        <h1 class="community-title">Há mais formas de<br />fazer parte<span class="accent-dark">.</span></h1>
-        <p class="community-lead-text">A CO:RA Community liga estudantes e organizações através de experiências, aprendizagem e oportunidades. Um espaço para conhecer pessoas, participar em projetos e criar ligações que continuam para lá da universidade.</p>
+  <main id="conteudo">
+    
+    <header class="phero">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>CO:RA Community / Um ecossistema, duas portas</p>
+        <div class="phero__body">
+          <h1 class="title phero__title" data-split>Há mais formas de <em>fazer parte.</em></h1>
+          <div data-reveal style="--i:3">
+            <p class="lead">A CO:RA Community aproxima estudantes e organizações através de experiências, aprendizagem e oportunidades. Um espaço para conhecer pessoas, participar em projetos e criar ligações que perduram para lá da universidade.</p>
+            
+          </div>
+        </div>
+      </div>
+    </header>
 
-        <div class="community-panel always-visible" id="community-estudantes">
-          <div class="subpage-intro">
-            <span class="community-eyebrow">01 / COMUNIDADE</span>
-            <h2>Para estudantes</h2>
+    <section class="sec sec--tight sec--cream" aria-label="Duas portas" style="padding-top:0">
+      <div class="wrap doors">
+        <a class="door" href="#community-estudantes" data-reveal>
+          <span class="eyebrow">01 / Comunidade</span>
+          <span class="door__arrow" aria-hidden="true">↓</span>
+          <div>
+            <h2 class="h3">Para <em>estudantes</em></h2>
             <p>Experiências, desenvolvimento e uma ligação mais próxima ao mundo profissional.</p>
           </div>
-          <div class="community-lead">
-            <div>
-              <h3>Mais do que acompanhar.<br />Participar.</h3>
-              <p>Ser associado permite acompanhar a CO:RA de perto sem integrar a equipa operacional, com iniciativas presenciais e uma plataforma digital para eventos, benefícios e desenvolvimento profissional.</p>
-            </div>
-            <div class="community-number">01<span>/02</span></div>
-          </div>
-          <div class="benefit-grid">
-            <div class="benefit-card">
-              <span class="mini-num">01</span>
-              <h3>Inside CO:RA</h3>
-              <p>Conhece os bastidores de um departamento e assiste a uma reunião real, numa sessão preparada para respeitar a confidencialidade.</p>
-            </div>
-            <div class="benefit-card">
-              <span class="mini-num">02</span>
-              <h3>Members First</h3>
-              <p>Acesso prioritário a vagas limitadas em workshops, eventos, visitas e experiências.</p>
-            </div>
-            <div class="benefit-card">
-              <span class="mini-num">03</span>
-              <h3>Startup Lab</h3>
-              <p>Desenvolve uma ideia em equipa, testa-a e apresenta-a num pitch. A vencedora pode receber serviços CO:RA.</p>
-            </div>
-          </div>
-          <div class="app-soon-card" role="status">
-            <div class="app-soon-card__meta">
-              <span class="community-label">APP CO:RA / ECOSSISTEMA DIGITAL</span>
-              <span class="app-soon-card__badge"><i aria-hidden="true"></i> Em desenvolvimento</span>
-            </div>
-            <h3>App em breve<span class="accent-dark">.</span></h3>
-            <p>Perfil, eventos, benefícios e oportunidades — a comunidade digital está a ser construída.</p>
-          </div>
-          <p class="community-note">A adesão segue as condições regulamentares, incluindo quota anual. As experiências e funcionalidades apresentadas dependem de implementação e calendário.</p>
-        </div>
-
-        <div class="community-panel always-visible" id="community-empresas">
-          <div class="subpage-intro">
-            <span class="community-eyebrow">02 / TALENT PORTAL</span>
-            <h2>Para empresas</h2>
+        </a>
+        <a class="door door--peach" href="#community-empresas" data-reveal style="--i:1">
+          <span class="eyebrow">02 / Talent Portal</span>
+          <span class="door__arrow" aria-hidden="true">↓</span>
+          <div>
+            <h2 class="h3">Para <em>empresas</em></h2>
             <p>Uma forma responsável de aproximar organizações e talento universitário.</p>
           </div>
-          <div class="community-lead">
-            <div>
-              <h3>Conhecer talento.<br />Descobrir potencial.</h3>
-              <p>O Talent Portal é a vertente empresarial prevista para a app CO:RA. Vai permitir a parceiros autorizados encontrar estudantes por competências, formação e interesses, e divulgar oportunidades, sem tornar os perfis numa base de dados pública.</p>
-            </div>
-            <div class="community-number">02<span>/02</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec sec--cream" id="community-estudantes" aria-labelledby="estudantes-title" style="padding-top:clamp(2rem,5vw,4rem)">
+      <div class="wrap">
+        <div class="cpanel__head">
+          <div>
+            <span class="cpanel__label" data-reveal>Para estudantes</span>
+            <h3 class="h2" id="estudantes-title" data-split>Mais do que acompanhar. <em>Participar.</em></h3>
+            <p data-reveal style="--i:2">Ser associado é conhecer a CO:RA por dentro: experiências presenciais exclusivas e uma plataforma digital que reúne eventos, benefícios e desenvolvimento profissional num só lugar.</p>
           </div>
-          <div class="benefit-grid">
-            <div class="benefit-card">
-              <span class="mini-num">01</span>
-              <h3>Descobrir perfis</h3>
-              <p>Pesquisar por área, curso, competências ou disponibilidade, vendo apenas o que cada estudante autoriza.</p>
-            </div>
-            <div class="benefit-card">
-              <span class="mini-num">02</span>
-              <h3>Divulgar oportunidades</h3>
-              <p>Propor estágios, emprego, mentoring ou desafios, com aprovação da CO:RA, e acompanhar as candidaturas.</p>
-            </div>
-            <div class="benefit-card">
-              <span class="mini-num">03</span>
-              <h3>Criar ligações</h3>
-              <p>Guardar perfis e pedir contacto quando permitido, com encontros e iniciativas conjuntas a complementar o portal.</p>
-            </div>
+          <figure class="pic " data-reveal><img src="images/fotos/Screenshot%202026-08-07%20at%2012.13.03.png" alt="Estudantes da CO:RA a sorrir e a fazer gestos de celebração" width="772" height="804" style="object-position: center 40%" loading="lazy" decoding="async" /></figure>
+        </div>
+        <div class="benefits" data-stagger>
+          <article class="benefit" data-reveal>
+            <span class="benefit__num">01</span>
+            <h3>Inside CO:RA</h3>
+            <p>Conhece os bastidores de um departamento à tua escolha e assiste, como observador, a uma reunião real. Uma sessão preparada para o efeito, com lugares limitados para preservar a dinâmica da equipa.</p>
+          </article>
+          <article class="benefit" data-reveal>
+            <span class="benefit__num">02</span>
+            <h3>Members First</h3>
+            <p>Chega primeiro. Inscrições antecipadas e vagas reservadas em workshops, eventos, visitas e experiências, com condições especiais e convites prioritários sempre que a iniciativa o permita.</p>
+          </article>
+          <article class="benefit" data-reveal>
+            <span class="benefit__num">03</span>
+            <h3>Startup Lab</h3>
+            <p>Do problema ao pitch. Em equipa e em formato intensivo, desenvolve uma ideia de startup, da proposta de valor à validação inicial, e apresenta-a a um painel. A ideia vencedora pode receber serviços da CO:RA sem custos, num âmbito previamente definido.</p>
+          </article>
+        </div>
+        <div class="app" data-reveal>
+          <div>
+            <span class="app__label">APP CO:RA / Ecossistema digital</span>
+            <h3 class="h2">App <em>em breve.</em></h3>
+            <p>Perfil, eventos, benefícios e oportunidades: a comunidade digital da CO:RA está a ser construída.</p>
+            <p class="note">Nota: A adesão rege-se pelas condições regulamentares, incluindo quota anual. As experiências e funcionalidades apresentadas dependem de implementação e calendário.</p>
           </div>
-          <p class="community-cta">
-            <a class="btn editorial-btn" href="contacto.html">Falar com a CO:RA →</a>
-          </p>
+          <div class="phone" aria-hidden="true"><div class="phone__screen"><i></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--grey sheet" id="community-empresas" aria-labelledby="empresas-title">
+      <div class="wrap">
+        <div class="cpanel__head">
+          <div>
+            <span class="cpanel__label" data-reveal>Para empresas / Talent Portal</span>
+            <h3 class="h2" id="empresas-title" data-split>Conhecer talento. <em>Descobrir potencial.</em></h3>
+            <p data-reveal style="--i:2">O Talent Portal é a vertente empresarial prevista para a app CO:RA. Permitirá a parceiros autorizados conhecer estudantes por competências, formação e interesses, e divulgar oportunidades, sempre com o consentimento de cada estudante e sem transformar os perfis numa base de dados pública.</p>
+          </div>
+          <figure class="pic " data-reveal><img src="images/fotos/preparacao-evento.jpg" alt="Duas estudantes a preparar-se para um evento" width="1600" height="1066" loading="lazy" decoding="async" /></figure>
+        </div>
+        <div class="benefits" data-stagger>
+          <article class="benefit" data-reveal>
+            <span class="benefit__num">01</span>
+            <h3>Descobrir perfis</h3>
+            <p>Pesquisar estudantes por área, curso, competências ou disponibilidade, consultando apenas a informação que cada um escolhe partilhar.</p>
+          </article>
+          <article class="benefit" data-reveal>
+            <span class="benefit__num">02</span>
+            <h3>Divulgar oportunidades</h3>
+            <p>Propor estágios, emprego, mentoring ou desafios, sujeitos a aprovação da CO:RA, e acompanhar as candidaturas recebidas.</p>
+          </article>
+          <article class="benefit" data-reveal>
+            <span class="benefit__num">03</span>
+            <h3>Criar ligações</h3>
+            <p>Guardar perfis de interesse e pedir contacto, quando o estudante o permitir, com encontros e iniciativas conjuntas a dar continuidade à ligação.</p>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-sheen" aria-hidden="true"></div>
-    <div class="footer-main">
-      <div class="footer-brand">
-        <img class="footer-brand__word" src="logocurto.png" alt="CO:RA" width="195" height="186" decoding="async" />
-        <p class="footer-brand__line">Porto Students' Digital Innovation</p>
-        <p class="footer-brand__tag">Create Opportunities, Raise Ambitions.</p>
-      </div>
-      <nav class="footer-nav" aria-labelledby="footer-nav-heading">
-        <div class="footer-nav__title-wrap">
-          <h2 id="footer-nav-heading" class="footer-heading">Mapa</h2>
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="ftr__cta">
+        <div>
+          <h2 class="h2" data-split>Vamos <em>conversar?</em></h2>
+          <p data-reveal>Conta-nos o teu desafio.</p>
         </div>
-        <ul class="footer-nav__list">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="sobre.html">Sobre Nós</a></li>
-          <li><a href="sobre.html#equipa">Equipa</a></li>
-          <li><a href="servicos.html">Serviços</a></li>
-          <li><a href="projetos.html">Projetos</a></li>
-          <li><a href="community.html">Community</a></li>
-          <li><a href="recrutamento.html">Recrutamento</a></li>
-          <li><a href="contacto.html">Contacto</a></li>
-        </ul>
-      </nav>
-      <div class="footer-cta">
-        <h2 id="footer-cta-heading" class="footer-heading">Vamos começar?</h2>
-        <p class="footer-cta__copy">Conta-nos o teu desafio.</p>
-        <a href="contacto.html" class="footer-cta__btn">Agendar reunião</a>
+        <a class="btn btn--peach" href="contacto.html">Contactar <span class="btn__ico" aria-hidden="true">→</span></a>
+      </div>
+      <div class="ftr__grid">
+        <a class="ftr__brand" href="index.html" aria-label="CO:RA — Home">
+          <img src="logocurto.png" alt="" width="195" height="186" loading="lazy" decoding="async" />
+          <strong>Create Opportunities, Raise Ambitions.</strong>
+          <small>Porto Students' Digital Innovation</small>
+        </a>
+        <nav class="ftr__nav" aria-labelledby="ftr-explorar">
+          <h2 id="ftr-explorar">Explorar</h2>
+          <ul>
+            <li><a class="link-line" href="index.html">Home</a></li>
+            <li><a class="link-line" href="sobre.html">Sobre Nós</a></li>
+            <li><a class="link-line" href="equipa.html">Equipa</a></li>
+            <li><a class="link-line" href="servicos.html">Serviços</a></li>
+            <li><a class="link-line" href="projetos.html">Projetos</a></li>
+            <li><a class="link-line" href="community.html">Community</a></li>
+            <li><a class="link-line" href="recrutamento.html">Recrutamento</a></li>
+            <li><a class="link-line" href="contacto.html">Contacto</a></li>
+          </ul>
+        </nav>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p class="footer-copy">© 2026 CO:RA · Universidade Católica Portuguesa</p>
+    <div class="wrap ftr__bottom">
+      <small>© 2026 CO:RA. Todos os direitos reservados.</small>
+      <button class="ftr__top" type="button" data-top aria-label="Voltar ao topo">↑</button>
     </div>
   </footer>
+  <script src="js/i18n-en.js" defer></script>
+  <script src="js/i18n.js" defer></script>
   <script src="js/site.js" defer></script>
 </body>
 </html>

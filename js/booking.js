@@ -3,7 +3,12 @@
   if (!root) return;
 
   var TZ = "Europe/Lisbon";
-  var WEEKDAYS = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"];
+  var EN = document.documentElement.lang === "en";
+  var LOCALE = EN ? "en-GB" : "pt-PT";
+  function T(pt, en) {
+    return EN ? en : pt;
+  }
+  var WEEKDAYS = EN ? ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] : ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"];
   var GOOGLE_BOOKING = "https://calendar.app.google/YiY36qwUvgDznJas5";
 
   var state = {
@@ -104,7 +109,7 @@
   }
 
   function formatMonth(year, month) {
-    var label = new Intl.DateTimeFormat("pt-PT", {
+    var label = new Intl.DateTimeFormat(LOCALE, {
       timeZone: TZ,
       month: "long",
       year: "numeric",
@@ -115,7 +120,7 @@
   function formatDay(key) {
     var bits = key.split("-");
     var date = new Date(Date.UTC(Number(bits[0]), Number(bits[1]) - 1, Number(bits[2]), 12));
-    return sentence(new Intl.DateTimeFormat("pt-PT", {
+    return sentence(new Intl.DateTimeFormat(LOCALE, {
       timeZone: TZ,
       weekday: "long",
       day: "numeric",
@@ -124,7 +129,7 @@
   }
 
   function formatTime(start) {
-    return new Intl.DateTimeFormat("pt-PT", {
+    return new Intl.DateTimeFormat(LOCALE, {
       timeZone: TZ,
       hour: "2-digit",
       minute: "2-digit",
@@ -168,41 +173,41 @@
       '<div class="cal__panel">' +
       '<div class="cal__month">' +
       '<div class="cal__month-bar">' +
-      '<button type="button" class="cal__nav" data-cal-prev aria-label="Mês anterior">‹</button>' +
+      '<button type="button" class="cal__nav" data-cal-prev aria-label="' + T("Mês anterior", "Previous month") + '">‹</button>' +
       '<h3 class="cal__month-label" data-cal-month></h3>' +
-      '<button type="button" class="cal__nav" data-cal-next aria-label="Mês seguinte">›</button>' +
+      '<button type="button" class="cal__nav" data-cal-next aria-label="' + T("Mês seguinte", "Next month") + '">›</button>' +
       "</div>" +
       '<div class="cal__weekdays" aria-hidden="true">' +
       WEEKDAYS.map(function (day) {
         return "<span>" + day + "</span>";
       }).join("") +
       "</div>" +
-      '<div class="cal__grid" data-cal-grid role="group" aria-label="Dias do mês"></div>' +
+      '<div class="cal__grid" data-cal-grid role="group" aria-label="' + T("Dias do mês", "Days of the month") + '"></div>' +
       "</div>" +
       '<div class="cal__side">' +
-      '<p class="cal__meta" data-cal-meta>60 min · hora de Lisboa</p>' +
-      '<div class="cal__day-bar"><h3 class="cal__day-label" data-cal-day>Escolhe um dia</h3></div>' +
+      '<p class="cal__meta" data-cal-meta>60 min · ' + T("hora de Lisboa", "Lisbon time") + '</p>' +
+      '<div class="cal__day-bar"><h3 class="cal__day-label" data-cal-day>' + T("Escolhe um dia", "Choose a day") + '</h3></div>' +
       '<div class="cal__slots" data-cal-slots></div>' +
       '<form class="cal__form" data-cal-form hidden>' +
       '<div class="cal__names">' +
-      field("firstName", "Nome", "text", true, "given-name", 80) +
-      field("lastName", "Apelido", "text", true, "family-name", 80) +
+      field("firstName", T("Nome", "First name"), "text", true, "given-name", 80) +
+      field("lastName", T("Apelido", "Last name"), "text", true, "family-name", 80) +
       "</div>" +
       field("email", "Email", "email", true, "email", 120) +
-      field("phone", "Telefone", "tel", true, "tel", 40) +
-      field("company", "Empresa (se constituída)", "text", false, "organization", 160) +
-      '<div><label for="cal-message">O que queres tratar</label>' +
+      field("phone", T("Telefone", "Phone"), "tel", true, "tel", 40) +
+      field("company", T("Empresa (se constituída)", "Company (if incorporated)"), "text", false, "organization", 160) +
+      '<div><label for="cal-message">' + T("O que queres tratar", "What would you like to discuss") + '</label>' +
       '<textarea id="cal-message" name="message" maxlength="1000"></textarea></div>' +
       '<label class="visually-hidden" for="cal-website">Website</label>' +
       '<input class="visually-hidden" id="cal-website" name="website" tabindex="-1" autocomplete="off">' +
       '<p class="cal__alert" data-cal-alert hidden></p>' +
       '<div class="cal__actions">' +
-      '<button type="submit" class="cal__submit" data-cal-submit>Confirmar reunião</button>' +
-      '<button type="button" class="cal__text-btn" data-cal-clear>Escolher outro horário</button>' +
+      '<button type="submit" class="cal__submit" data-cal-submit>' + T("Confirmar reunião", "Confirm meeting") + '</button>' +
+      '<button type="button" class="cal__text-btn" data-cal-clear>' + T("Escolher outro horário", "Choose another time") + '</button>' +
       "</div>" +
       "</form>" +
       '<div class="cal__done" data-cal-done hidden>' +
-      "<h3>Reunião marcada</h3>" +
+      "<h3>" + T("Reunião marcada", "Meeting booked") + "</h3>" +
       '<p data-cal-done-copy></p>' +
       "</div>" +
       "</div>" +
@@ -234,7 +239,7 @@
     root.querySelector("[data-cal-month]").textContent = formatMonth(state.year, state.month);
     root.querySelector("[data-cal-prev]").disabled = !canGoPrev();
     root.querySelector("[data-cal-next]").disabled = !canGoNext();
-    root.querySelector("[data-cal-meta]").textContent = state.duration + " min · hora de Lisboa";
+    root.querySelector("[data-cal-meta]").textContent = state.duration + " min · " + T("hora de Lisboa", "Lisbon time");
 
     var grid = root.querySelector("[data-cal-grid]");
     grid.replaceChildren();
@@ -256,7 +261,7 @@
       button.textContent = String(day);
       button.disabled = key < today || !open;
       button.setAttribute("aria-pressed", key === state.selectedDay ? "true" : "false");
-      button.setAttribute("aria-label", formatDay(key) + (open ? "" : ", sem horários"));
+      button.setAttribute("aria-label", formatDay(key) + (open ? "" : T(", sem horários", ", no times available")));
       if (open) button.setAttribute("data-open", "true");
       if (key === today) button.setAttribute("data-today", "true");
       button.addEventListener("click", function (eventKey) {
@@ -276,10 +281,10 @@
     slotsHost.replaceChildren();
 
     if (!state.selectedDay) {
-      dayLabel.textContent = "Escolhe um dia";
+      dayLabel.textContent = T("Escolhe um dia", "Choose a day");
       var hint = document.createElement("p");
       hint.className = "cal__empty-day";
-      hint.textContent = "Os dias com hora livre estão assinalados.";
+      hint.textContent = T("Os dias com hora livre estão assinalados.", "Days with free times are highlighted.");
       slotsHost.appendChild(hint);
       form.hidden = true;
       return;
@@ -290,7 +295,7 @@
     if (!daySlots.length) {
       var none = document.createElement("p");
       none.className = "cal__empty-day";
-      none.textContent = "Sem horários neste dia.";
+      none.textContent = T("Sem horários neste dia.", "No times available on this day.");
       slotsHost.appendChild(none);
       form.hidden = true;
       return;
@@ -302,7 +307,7 @@
       button.className = "cal__slot";
       button.textContent = formatTime(slot.start);
       button.setAttribute("aria-pressed", slot.start === state.selectedStart ? "true" : "false");
-      button.setAttribute("aria-label", formatDay(state.selectedDay) + " às " + formatTime(slot.start));
+      button.setAttribute("aria-label", formatDay(state.selectedDay) + T(" às ", " at ") + formatTime(slot.start));
       button.addEventListener("click", function () {
         state.selectedStart = slot.start;
         root.querySelector("[data-cal-done]").hidden = true;
@@ -325,7 +330,7 @@
     var retry = document.createElement("button");
     retry.type = "button";
     retry.className = "cal__retry";
-    retry.textContent = "Tentar de novo";
+    retry.textContent = T("Tentar de novo", "Try again");
     retry.addEventListener("click", function () {
       shell();
       load();
@@ -337,7 +342,7 @@
     link.href = GOOGLE_BOOKING;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = "Abrir a marcação Google";
+    link.textContent = T("Abrir a marcação Google", "Open the Google booking page");
     linkWrap.appendChild(link);
     box.append(copy, retryWrap, linkWrap);
     root.appendChild(box);
@@ -378,7 +383,7 @@
       render();
     } catch (error) {
       if (token !== loadToken) return;
-      showError("Não foi possível carregar os horários livres.");
+      showError(T("Não foi possível carregar os horários livres.", "Could not load the available times."));
     }
   }
 
@@ -389,7 +394,7 @@
     var submit = root.querySelector("[data-cal-submit]");
     alert.hidden = true;
     submit.disabled = true;
-    submit.textContent = "A reservar…";
+    submit.textContent = T("A reservar…", "Booking…");
     var payload = {
       start: state.selectedStart,
       firstName: form.firstName.value,
@@ -399,6 +404,7 @@
       company: form.company.value,
       message: form.message.value,
       website: form.website.value,
+      lang: EN ? "en" : "pt",
     };
     try {
       var response = await fetch("/api/book", {
@@ -410,7 +416,7 @@
         return {};
       });
       if (response.status === 409) {
-        alert.textContent = data.error || "Esse horário já não está livre.";
+        alert.textContent = (!EN && data.error) || T("Esse horário já não está livre.", "That time is no longer available.");
         alert.hidden = false;
         state.selectedStart = 0;
         await load();
@@ -420,12 +426,12 @@
         form.hidden = true;
         var done = root.querySelector("[data-cal-done]");
         done.hidden = false;
-        done.querySelector("h3").textContent = "Horário livre, falta confirmar";
+        done.querySelector("h3").textContent = T("Horário livre, falta confirmar", "Time available, confirmation needed");
         done.querySelector("[data-cal-done-copy]").textContent =
           formatDay(state.selectedDay) +
-          " às " +
+          T(" às ", " at ") +
           formatTime(state.selectedStart) +
-          " está livre. A reserva automática ainda não está ligada a esta conta Google, por isso confirma na marcação do Google.";
+          T(" está livre. A reserva automática ainda não está ligada a esta conta Google, por isso confirma na marcação do Google.", " is available. Automatic booking is not yet connected to this Google account, so please confirm via the Google booking page.");
         if (!done.querySelector("[data-cal-google]")) {
           var link = document.createElement("a");
           link.className = "cal__fallback";
@@ -433,13 +439,13 @@
           link.target = "_blank";
           link.rel = "noopener noreferrer";
           link.dataset.calGoogle = "true";
-          link.textContent = "Confirmar no Google Calendar";
+          link.textContent = T("Confirmar no Google Calendar", "Confirm in Google Calendar");
           done.appendChild(link);
         }
         return;
       }
       if (!response.ok) {
-        alert.textContent = data.error || "Não foi possível reservar. Tenta de novo.";
+        alert.textContent = (!EN && data.error) || T("Não foi possível reservar. Tenta de novo.", "Could not book. Please try again.");
         alert.hidden = false;
         return;
       }
@@ -448,7 +454,7 @@
       var leftover = success.querySelector("[data-cal-google]");
       if (leftover) leftover.remove();
       success.hidden = false;
-      success.querySelector("h3").textContent = "Reunião marcada";
+      success.querySelector("h3").textContent = T("Reunião marcada", "Meeting booked");
       var end = state.selectedStart + state.duration * 60;
       var whenLine =
         formatDay(state.selectedDay) +
@@ -459,18 +465,18 @@
         ".";
       if (data.emailSent) {
         success.querySelector("[data-cal-done-copy]").textContent =
-          whenLine + " Enviámos a confirmação para " + payload.email.trim() + " (inclui anexo para o calendário).";
+          whenLine + T(" Enviámos a confirmação para ", " We sent the confirmation to ") + payload.email.trim() + T(" (inclui anexo para o calendário).", " (includes a calendar attachment).");
       } else {
         success.querySelector("[data-cal-done-copy]").textContent =
           whenLine +
-          " A reunião ficou no nosso calendário; se não receberes email em breve, confirma connosco em cora.ucp@gmail.com.";
+          T(" A reunião ficou no nosso calendário; se não receberes email em breve, confirma connosco em cora.ucp@gmail.com.", " The meeting is in our calendar; if you do not receive an email soon, please confirm with us at cora.ucp@gmail.com.");
       }
     } catch (error) {
-      alert.textContent = "Não foi possível reservar. Tenta de novo.";
+      alert.textContent = T("Não foi possível reservar. Tenta de novo.", "Could not book. Please try again.");
       alert.hidden = false;
     } finally {
       submit.disabled = false;
-      submit.textContent = "Confirmar reunião";
+      submit.textContent = T("Confirmar reunião", "Confirm meeting");
     }
   }
 

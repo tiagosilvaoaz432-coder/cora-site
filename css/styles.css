@@ -180,6 +180,16 @@ p {
   text-transform: none;
 }
 
+/* "&" em serifa itálica */
+.amp {
+  font-family: var(--serif);
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-size: 1.2em;
+  line-height: 1;
+}
+
 /* Marcador pêssego por trás dos itálicos (desenha-se ao revelar) */
 .mega em,
 .title em,
@@ -2012,7 +2022,14 @@ p {
 
 .feature__name {
   margin: 1.25rem 0;
-  font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+  font-size: clamp(1.6rem, 8.2vw, 2.4rem);
+  white-space: nowrap;
+}
+
+@media (min-width: 700px) {
+  .feature__name {
+    font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+  }
 }
 
 .feature__copy p {
@@ -2729,6 +2746,10 @@ p {
   gap: 2rem;
   padding-bottom: clamp(3rem, 7vw, 5rem);
   border-bottom: 1px solid var(--line-light);
+}
+
+.ftr__cta .btn {
+  justify-self: start;
 }
 
 .ftr__cta h2 {
@@ -3517,5 +3538,45 @@ p {
   .cal__panel,
   .cal__names {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Seletor de idioma */
+.lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  margin-left: 0.6rem;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.06);
+}
+
+.lang__btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.4rem 0.65rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+
+.lang__btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+@media (max-width: 1100px) {
+  .lang {
+    margin-left: auto;
+  }
+
+  .burger {
+    margin-left: 0.6rem;
   }
 }

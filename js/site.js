@@ -1,246 +1,395 @@
+/* CO:RA — interações do site */
 (function () {
-  var header = document.querySelector("[data-header]");
-  if (header) {
-    var onScroll = function () {
-      header.classList.toggle("header--scrolled", window.scrollY > 40);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+  "use strict";
 
-    /* Altura real do header, para âncoras e para o índice fixo dos Serviços. */
-    var syncHeaderH = function () {
-      document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
-    };
-    syncHeaderH();
-    if (window.ResizeObserver) new ResizeObserver(syncHeaderH).observe(header);
-  }
-
-  var navToggle = document.querySelector("[data-nav-toggle]");
-  var navMain = document.querySelector("[data-nav-main]");
-  if (navToggle && navMain) {
-    var navLabel = navToggle.querySelector(".visually-hidden");
-    var setNavOpen = function (open) {
-      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-      navMain.classList.toggle("is-open", open);
-      document.body.classList.toggle("nav-open", open);
-      if (navLabel) navLabel.textContent = open ? "Fechar menu" : "Abrir menu";
-    };
-
-    navToggle.addEventListener("click", function () {
-      setNavOpen(navToggle.getAttribute("aria-expanded") !== "true");
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") setNavOpen(false);
-    });
-
-    /* Fecha o menu ao escolher um link (inclui âncoras na mesma página, ex.: Equipa). */
-    navMain.addEventListener("click", function (e) {
-      if (e.target.closest && e.target.closest("a[href]")) setNavOpen(false);
-    });
-
-    document.addEventListener("click", function (e) {
-      if (navToggle.getAttribute("aria-expanded") !== "true") return;
-      if (navMain.contains(e.target) || navToggle.contains(e.target)) return;
-      setNavOpen(false);
-    });
-
-    window.addEventListener(
-      "resize",
-      function () {
-        if (window.matchMedia("(min-width: 721px)").matches) setNavOpen(false);
-      },
-      { passive: true }
-    );
-  }
-
-  var home = document.querySelector("[data-home]");
-  var introGate = home ? home.querySelector("[data-home-intro-gate]") : null;
-  var introCanvas = home ? home.querySelector("[data-home-intro-canvas]") : null;
-  var processTimeline = document.querySelector("[data-process] .process-timeline");
-  var processSteps = processTimeline
-    ? processTimeline.querySelectorAll("[data-reveal-toggle]")
-    : null;
-  var revealEls = document.querySelectorAll(
-    "[data-home] .reveal, main.page-sobre .reveal, main.page-servicos .reveal, main.page-recrutamento .reveal"
-  );
-  var teamSlider = document.querySelector("[data-team-slider]");
-  var teamTrack = teamSlider ? teamSlider.querySelector("[data-team-track]") : null;
-
+  var doc = document.documentElement;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var isHome = document.body.classList.contains("is-home");
+  var T = window.coraT || function (s) { return s; };
 
-  /* Em páginas internas: a próxima visita à home (sem reload) salta o intro. */
-  var markInternalNav = function () {
-    try {
-      sessionStorage.setItem("cora-skip-home-intro", "1");
-      sessionStorage.removeItem("cora-home-intro-seen");
-    } catch (e) {
-      /* ignore */
-    }
-  };
-
-  var getNavType = function () {
-    try {
-      var nav = performance.getEntriesByType("navigation")[0];
-      return nav ? nav.type : "navigate";
-    } catch (e) {
-      return "navigate";
-    }
-  };
-
-  var shouldSkipHomeIntro = function () {
-    if (getNavType() === "reload") {
-      try {
-        sessionStorage.removeItem("cora-skip-home-intro");
-      } catch (e) {
-        /* ignore */
-      }
-      return false;
-    }
-    try {
-      if (sessionStorage.getItem("cora-skip-home-intro") === "1") return true;
-    } catch (e2) {
-      /* ignore */
-    }
-    if (document.referrer) {
-      try {
-        if (new URL(document.referrer).origin === location.origin) return true;
-      } catch (e3) {
-        /* ignore */
-      }
-    }
-    return false;
-  };
-
-  /* Só esconde o gate nesta pintura; não bloqueia o próximo reload. */
-  var dismissHomeIntro = function () {
-    document.documentElement.classList.add("home-intro-seen");
-  };
-
-  var homeIntroSkipped = false;
-  if (home) {
-    homeIntroSkipped = shouldSkipHomeIntro();
-    if (homeIntroSkipped) {
-      dismissHomeIntro();
-    } else {
-      document.documentElement.classList.remove("home-intro-seen");
-      try {
-        sessionStorage.removeItem("cora-skip-home-intro");
-      } catch (e4) {
-        /* ignore */
-      }
-    }
-  } else {
-    markInternalNav();
-  }
-
-  var servicosIndex = document.querySelector("main.page-servicos .servicos-index");
-  if (servicosIndex) {
-    var indexLinks = Array.prototype.slice.call(servicosIndex.querySelectorAll("a[href^='#']"));
-    var indexTargets = indexLinks
-      .map(function (link) {
-        var id = link.getAttribute("href").slice(1);
-        var panel = id ? document.getElementById(id) : null;
-        return panel ? { link: link, panel: panel } : null;
-      })
-      .filter(Boolean);
-
-    var setActiveIndex = function () {
-      if (!indexTargets.length) return;
-      var marker = window.innerHeight * 0.35;
-      var active = indexTargets[0];
-      for (var i = 0; i < indexTargets.length; i++) {
-        var top = indexTargets[i].panel.getBoundingClientRect().top;
-        if (top <= marker) active = indexTargets[i];
-      }
-      indexTargets.forEach(function (item) {
-        item.link.classList.toggle("is-active", item === active);
-      });
-    };
-
-    setActiveIndex();
-    window.addEventListener("scroll", setActiveIndex, { passive: true });
-    window.addEventListener("resize", setActiveIndex);
-  }
-
-  if (reduced) {
-    if (home) dismissHomeIntro();
-    revealEls.forEach(function (el) {
-      el.classList.add("is-visible");
-    });
-    if (processTimeline) processTimeline.style.setProperty("--process-progress", "1");
-    if (processSteps && processSteps.length) {
-      processSteps.forEach(function (el) {
-        el.classList.add("is-visible");
-      });
-    }
+  /* Links antigos para a equipa (sobre.html#equipa) passam a ir para a página própria */
+  if (/sobre\.html$/.test(location.pathname) && location.hash === "#equipa") {
+    location.replace("equipa.html");
     return;
   }
 
-  var runHomeIntroPixels = function (canvas, gate) {
-    if (!canvas || !canvas.getContext || !gate) return;
-    var ctx = canvas.getContext("2d", { alpha: true });
-    if (!ctx) return;
+  var clamp01 = function (x) {
+    return x < 0 ? 0 : x > 1 ? 1 : x;
+  };
 
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var particles = [];
-    var layout = { drawX: 0, drawY: 0, logoW: 1, logoH: 1, cx: 0, cy: 0 };
-    var raf = 0;
-    var startedAt = 0;
-    var sequenceEnded = false;
-    var splitStarted = false;
-
-    var config = {
-      logoSrc: "Logótipo svg.svg",
-      /* Medido na tinta do SVG (o ficheiro é quadrado, com margem vazia). */
-      logoFrameAspect: 377 / 150,
-      sampleStep: 4,
-      particleSize: 2.1,
-      gatherMs: 1750,
-      holdMs: 420,
-      crossfadeMs: 280,
-      /* Igual à transition CSS das metades do gate */
-      splitMs: 1150,
-      maxParticles: 4200,
-      inkThreshold: 232,
-      rasterSize: 4096,
+  /* ---------- Header: esconde ao descer, mostra ao subir ---------- */
+  var header = document.querySelector("[data-header]");
+  var lastY = window.scrollY;
+  if (header) {
+    var syncHeaderH = function () {
+      doc.style.setProperty("--header-h", header.offsetHeight + 12 + "px");
     };
+    syncHeaderH();
+    window.addEventListener("resize", syncHeaderH);
+  }
 
-    if (home) {
-      var introEndMs =
-        config.gatherMs + config.holdMs + config.crossfadeMs;
-      /* Slogan começa a entrar quando o ecrã abre */
-      var sloganGapMs = 120;
-      home.style.setProperty(
-        "--home-slogan-after-intro",
-        (introEndMs + sloganGapMs) / 1000 + "s"
-      );
+  var onScroll = function () {
+    if (!header) return;
+    var y = window.scrollY;
+    header.classList.toggle("is-scrolled", y > 30);
+    if (!document.body.classList.contains("nav-open")) {
+      header.classList.toggle("is-hidden", y > lastY && y > 320);
+    }
+    lastY = y;
+  };
+
+  /* ---------- Menu móvel ---------- */
+  var burger = document.querySelector("[data-burger]");
+  var mnav = document.querySelector("[data-mnav]");
+  var setNav = function (open) {
+    if (!burger || !mnav) return;
+    document.body.classList.toggle("nav-open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", T(open ? "Fechar menu" : "Abrir menu"));
+    mnav.setAttribute("aria-hidden", open ? "false" : "true");
+    if (open) {
+      mnav.removeAttribute("inert");
+      header.classList.remove("is-hidden");
+    } else {
+      mnav.setAttribute("inert", "");
+    }
+  };
+  if (burger && mnav) {
+    burger.addEventListener("click", function () {
+      setNav(!document.body.classList.contains("nav-open"));
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setNav(false);
+    });
+    mnav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setNav(false);
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1100) setNav(false);
+    });
+  }
+
+  /* ---------- Títulos: palavras que sobem por máscara ---------- */
+  var splitWords = function (root) {
+    var index = 0;
+    var walk = function (node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+              return;
+            }
+            var outer = document.createElement("span");
+            outer.className = "w";
+            outer.setAttribute("aria-hidden", "true");
+            var inner = document.createElement("span");
+            inner.textContent = part;
+            inner.style.setProperty("--wi", index++);
+            outer.appendChild(inner);
+            frag.appendChild(outer);
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1 && child.tagName !== "BR") {
+          walk(child);
+        }
+      });
+    };
+    walk(root);
+  };
+
+  document.querySelectorAll("[data-split]").forEach(function (el) {
+    var label = el.textContent.replace(/\s+/g, " ").trim();
+    splitWords(el);
+    el.setAttribute("aria-label", label);
+  });
+
+  document.querySelectorAll("[data-stagger]").forEach(function (group) {
+    Array.prototype.slice.call(group.children).forEach(function (child, i) {
+      child.style.setProperty("--i", i);
+    });
+  });
+
+  /* ---------- Revelar ao entrar no ecrã ---------- */
+  var revealTargets = document.querySelectorAll("[data-reveal], [data-split]:not([data-hero-split]), .stage");
+  if (reduced || !("IntersectionObserver" in window)) {
+    revealTargets.forEach(function (el) {
+      el.classList.add("in");
+    });
+  } else {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+    );
+    revealTargets.forEach(function (el) {
+      io.observe(el);
+    });
+  }
+
+  /* ---------- Progresso do método e índice dos serviços ---------- */
+  var methodTrack = document.querySelector("[data-method]");
+  var methodSteps = methodTrack ? methodTrack.querySelectorAll(".step") : [];
+  var svcIndex = document.querySelector("[data-svc-index]");
+  var svcLinks = svcIndex ? Array.prototype.slice.call(svcIndex.querySelectorAll("a")) : [];
+  var svcTargets = svcLinks
+    .map(function (a) {
+      return document.getElementById(a.getAttribute("href").slice(1));
+    })
+    .filter(Boolean);
+
+  var render = function () {
+    ticking = false;
+    onScroll();
+
+    if (methodTrack) {
+      var r = methodTrack.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var p = reduced ? 1 : clamp01((vh * 0.75 - r.top) / (r.height + vh * 0.25));
+      methodTrack.style.setProperty("--p", p.toFixed(4));
+      methodSteps.forEach(function (step, i) {
+        step.classList.toggle("on", p >= i / (methodSteps.length - 1) - 0.02);
+      });
     }
 
-    var setSize = function () {
-      var rect = canvas.getBoundingClientRect();
-      var w = Math.max(1, Math.floor(rect.width));
-      var h = Math.max(1, Math.floor(rect.height));
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
+    if (svcTargets.length) {
+      var marker = window.innerHeight * 0.4;
+      var active = 0;
+      svcTargets.forEach(function (t, i) {
+        if (t.getBoundingClientRect().top <= marker) active = i;
+      });
+      svcLinks.forEach(function (a, i) {
+        a.classList.toggle("is-active", i === active);
+      });
+      var first = svcTargets[0].getBoundingClientRect();
+      var last = svcTargets[svcTargets.length - 1].getBoundingClientRect();
+      svcIndex.style.setProperty("--sp", clamp01((marker - first.top) / (last.bottom - first.top)).toFixed(4));
+    }
+  };
+
+  var ticking = false;
+  var requestRender = function () {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(render);
+    }
+  };
+  window.addEventListener("scroll", requestRender, { passive: true });
+  window.addEventListener("resize", requestRender);
+  render();
+
+  /* ---------- Separadores da equipa ---------- */
+  document.querySelectorAll("[data-tabs]").forEach(function (wrap) {
+    var list = wrap.querySelector(".tabs");
+    var ind = wrap.querySelector(".tabs__ind");
+    var tabs = Array.prototype.slice.call(wrap.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (t) {
+      return document.getElementById(t.getAttribute("aria-controls"));
+    });
+
+    var moveInd = function (tab) {
+      if (!ind || !tab) return;
+      ind.style.width = tab.offsetWidth + "px";
+      ind.style.transform = "translateX(" + tab.offsetLeft + "px)";
+    };
+
+    var current = function () {
+      return tabs.findIndex(function (t) {
+        return t.getAttribute("aria-selected") === "true";
+      });
+    };
+
+    var activate = function (i, focus) {
+      tabs.forEach(function (t, j) {
+        var on = i === j;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
+      });
+      moveInd(tabs[i]);
+      if (focus) tabs[i].focus();
+      if (list.scrollWidth > list.clientWidth) {
+        list.scrollTo({ left: tabs[i].offsetLeft - 16, behavior: reduced ? "auto" : "smooth" });
+      }
+    };
+
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () {
+        activate(i, false);
+      });
+      t.addEventListener("keydown", function (e) {
+        var n = null;
+        if (e.key === "ArrowRight") n = (i + 1) % tabs.length;
+        if (e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
+        if (e.key === "Home") n = 0;
+        if (e.key === "End") n = tabs.length - 1;
+        if (n !== null) {
+          e.preventDefault();
+          activate(n, true);
+        }
+      });
+    });
+
+    var init = function () {
+      moveInd(tabs[Math.max(0, current())]);
+    };
+    init();
+    window.addEventListener("resize", init);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(init);
+  });
+
+  /* ---------- Vídeo: começa ao chegar, pausa ao sair ---------- */
+  document.querySelectorAll("[data-video]").forEach(function (card) {
+    var video = card.querySelector("video");
+    var toggle = card.querySelector("[data-video-toggle]");
+    var sound = card.querySelector("[data-video-sound]");
+    if (!video) return;
+    var userPaused = false;
+
+    var sync = function () {
+      var playing = !video.paused && !video.ended;
+      card.classList.toggle("is-playing", playing);
+      card.classList.toggle("is-unmuted", !video.muted);
+      if (toggle) toggle.setAttribute("aria-label", T(playing ? "Pausar vídeo" : "Reproduzir vídeo"));
+      if (sound) sound.setAttribute("aria-label", T(video.muted ? "Ativar som" : "Desativar som"));
+    };
+
+    var play = function () {
+      var p = video.play();
+      if (p && p.catch) {
+        p.catch(function () {
+          /* Sem som o browser deixa sempre arrancar */
+          if (!video.muted) {
+            video.muted = true;
+            video.play().catch(function () {});
+          }
+        });
+      }
+    };
+
+    video.addEventListener("playing", function () {
+      card.classList.add("has-started");
+    });
+    ["play", "pause", "ended", "volumechange"].forEach(function (ev) {
+      video.addEventListener(ev, sync);
+    });
+
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        if (video.paused) {
+          userPaused = false;
+          play();
+        } else {
+          userPaused = true;
+          video.pause();
+        }
+      });
+    }
+    if (sound) {
+      sound.addEventListener("click", function () {
+        video.muted = !video.muted;
+        if (video.paused) {
+          userPaused = false;
+          play();
+        }
+      });
+    }
+
+    /* Autoplay só sem preferência de movimento reduzido */
+    if (!reduced && "IntersectionObserver" in window) {
+      new IntersectionObserver(
+        function (entries) {
+          var ratio = entries[0].intersectionRatio;
+          if (ratio >= 0.6 && video.paused && !userPaused && !video.ended) play();
+          else if (ratio < 0.35 && !video.paused) video.pause();
+        },
+        { threshold: [0, 0.35, 0.6, 1] }
+      ).observe(card);
+    }
+    sync();
+  });
+
+  /* ---------- Voltar ao topo ---------- */
+  document.querySelectorAll("[data-top]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    });
+  });
+
+  /* ---------- Guia do candidato (ligação por inserir) ---------- */
+  document.querySelectorAll("[data-soon]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.alert(a.getAttribute("data-soon"));
+    });
+  });
+
+  /* ---------- Intro da home: pontos que se juntam e formam o logo ---------- */
+  function runIntro(intro, onReady) {
+    var canvas = intro.querySelector("[data-intro-canvas]");
+    var counter = intro.querySelector("[data-count]");
+    var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+
+    var GATHER = 1750; // pontos a juntar-se
+    var HOLD = 420; // logo formado em pontos
+    var FADE = 320; // pontos dão lugar ao logo
+    var TOTAL = GATHER + HOLD + FADE;
+    var LOGO_SRC = encodeURI("Logótipo svg.svg");
+
+    var finished = false;
+    var raf = 0;
+    var setProgress = function (k) {
+      intro.style.setProperty("--progress", k.toFixed(3));
+      if (counter) counter.textContent = String(Math.round(k * 100)).padStart(3, "0");
+    };
+    var finish = function () {
+      if (finished) return;
+      finished = true;
+      if (raf) window.cancelAnimationFrame(raf);
+      setProgress(1);
+      intro.classList.add("is-done");
+      window.setTimeout(onReady, 250);
+      window.setTimeout(function () {
+        intro.style.display = "none";
+      }, 1200);
+    };
+    /* Se algo encravar (logo lento, separador escondido), o site abre na mesma */
+    window.setTimeout(finish, TOTAL + 2500);
+    if (!ctx) {
+      window.setTimeout(finish, 600);
+      return;
+    }
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 1;
+    var H = 1;
+    var resize = function () {
+      var r = canvas.getBoundingClientRect();
+      W = Math.max(1, r.width);
+      H = Math.max(1, r.height);
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
+    resize();
 
-    var clamp01 = function (x) {
-      return x < 0 ? 0 : x > 1 ? 1 : x;
-    };
-
-    var easeOutCubic = function (t) {
+    var easeOut = function (t) {
       t = clamp01(t);
       return 1 - Math.pow(1 - t, 3);
     };
-
-    var easeInOutCubic = function (t) {
+    var easeInOut = function (t) {
       t = clamp01(t);
       return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     };
-
-    var mulberry32 = function (seed) {
+    var seeded = function (seed) {
       var t = seed >>> 0;
       return function () {
         t += 0x6d2b79f5;
@@ -250,506 +399,191 @@
       };
     };
 
-    var logoBitmap = null;
-
-    /* Tira o papel claro e enquadra só a tinta (CO:RA + legendas). */
-    var prepareLogoSprite = function (img) {
+    /* Tira o fundo claro do SVG e recorta só a tinta do logo */
+    var makeSprite = function (img) {
       var iw = img.naturalWidth || 1;
       var ih = img.naturalHeight || 1;
-      var sprite = document.createElement("canvas");
-      sprite.width = iw;
-      sprite.height = ih;
-      var sctx = sprite.getContext("2d", { willReadFrequently: true });
-      if (!sctx) return null;
-
-      sctx.drawImage(img, 0, 0, iw, ih);
-      var imageData = sctx.getImageData(0, 0, iw, ih);
-      var data = imageData.data;
-      var minX = iw;
-      var minY = ih;
-      var maxX = -1;
-      var maxY = -1;
-      var threshold = config.inkThreshold;
-
-      for (var i = 0; i < data.length; i += 4) {
-        var lum = (data[i] + data[i + 1] + data[i + 2]) / 3;
-        if (data[i + 3] < 28 || lum >= threshold) {
-          data[i + 3] = 0;
+      var c = document.createElement("canvas");
+      c.width = iw;
+      c.height = ih;
+      var cx = c.getContext("2d", { willReadFrequently: true });
+      cx.drawImage(img, 0, 0, iw, ih);
+      var data = cx.getImageData(0, 0, iw, ih);
+      var d = data.data;
+      var minX = iw, minY = ih, maxX = -1, maxY = -1;
+      for (var i = 0; i < d.length; i += 4) {
+        var lum = (d[i] + d[i + 1] + d[i + 2]) / 3;
+        if (d[i + 3] < 28 || lum >= 232) {
+          d[i + 3] = 0;
           continue;
         }
         var p = i >> 2;
-        var px = p % iw;
-        var py = (p / iw) | 0;
-        if (px < minX) minX = px;
-        if (py < minY) minY = py;
-        if (px > maxX) maxX = px;
-        if (py > maxY) maxY = py;
+        var x = p % iw;
+        var y = (p / iw) | 0;
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (x > maxX) maxX = x;
+        if (y > maxY) maxY = y;
       }
-      sctx.putImageData(imageData, 0, 0);
+      if (maxX < minX) return null;
+      cx.putImageData(data, 0, 0);
+      var pad = Math.round((maxX - minX) * 0.02);
+      var sw = maxX - minX + 1 + pad * 2;
+      var sh = maxY - minY + 1 + pad * 2;
+      var out = document.createElement("canvas");
+      out.width = sw;
+      out.height = sh;
+      out.getContext("2d").drawImage(c, minX - pad, minY - pad, sw, sh, 0, 0, sw, sh);
+      return out;
+    };
 
-      var crop;
-      if (maxX < minX || maxY < minY) {
-        crop = { sx: 0, sy: 0, sw: iw, sh: ih };
-      } else {
-        var inkW = maxX - minX + 1;
-        var inkH = maxY - minY + 1;
-        var padX = Math.max(8, Math.round(inkW * 0.045));
-        var padY = Math.max(6, Math.round(inkH * 0.08));
-        var sx = Math.max(0, minX - padX);
-        var sy = Math.max(0, minY - padY);
-        crop = {
-          sx: sx,
-          sy: sy,
-          sw: Math.min(iw - sx, inkW + padX * 2),
-          sh: Math.min(ih - sy, inkH + padY * 2),
-        };
+    var sprite = null;
+    var box = null;
+    var particles = [];
+
+    var build = function () {
+      var aspect = sprite.width / sprite.height;
+      var w = Math.min(W * 0.8, 760);
+      var h = w / aspect;
+      if (h > H * 0.45) {
+        h = H * 0.45;
+        w = h * aspect;
       }
-
-      config.logoFrameAspect = crop.sw / Math.max(1, crop.sh);
-
-      var tight = document.createElement("canvas");
-      tight.width = Math.max(1, Math.ceil(crop.sw));
-      tight.height = Math.max(1, Math.ceil(crop.sh));
-      var tctx = tight.getContext("2d");
-      if (!tctx) return { canvas: sprite, crop: crop };
-      tctx.imageSmoothingEnabled = true;
-      tctx.imageSmoothingQuality = "high";
-      tctx.drawImage(
-        sprite,
-        crop.sx,
-        crop.sy,
-        crop.sw,
-        crop.sh,
-        0,
-        0,
-        tight.width,
-        tight.height
-      );
-      return {
-        canvas: tight,
-        crop: { sx: 0, sy: 0, sw: tight.width, sh: tight.height },
-      };
-    };
-
-    var loadSharpSvg = function (onReady, onFail) {
-      fetch(config.logoSrc)
-        .then(function (res) {
-          if (!res.ok) throw new Error("logo");
-          return res.text();
-        })
-        .then(function (svgText) {
-          var pixelSize = config.rasterSize;
-          var sized = svgText
-            .replace(/<!DOCTYPE[\s\S]*?>/i, "")
-            .replace(/<svg\b[\s\S]*?>/i, function (tag) {
-              var viewBox = /viewBox="([^"]+)"/.exec(tag);
-              var vb = viewBox ? viewBox[1] : "0 0 1254 1254";
-              return (
-                '<svg xmlns="http://www.w3.org/2000/svg" width="' +
-                pixelSize +
-                '" height="' +
-                pixelSize +
-                '" viewBox="' +
-                vb +
-                '" preserveAspectRatio="xMidYMid meet">'
-              );
-            });
-          var blob = new Blob([sized], { type: "image/svg+xml;charset=utf-8" });
-          var url = URL.createObjectURL(blob);
-          var image = new Image();
-          image.onload = function () {
-            URL.revokeObjectURL(url);
-            onReady(image);
-          };
-          image.onerror = function () {
-            URL.revokeObjectURL(url);
-            onFail();
-          };
-          image.src = url;
-        })
-        .catch(function () {
-          onFail();
-        });
-    };
-
-    var getLogoLayout = function (w, h) {
-      var logoW = Math.min(w * 0.78, 832);
-      if (w >= 720) logoW = Math.max(logoW, Math.min(352, w * 0.58));
-      logoW = Math.min(logoW, w * 0.92);
-      var logoH = logoW / Math.max(0.001, config.logoFrameAspect);
-      var cx = w / 2;
-      var cy = h / 2;
-      return {
-        drawX: cx - logoW / 2,
-        drawY: cy - logoH / 2,
-        logoW: logoW,
-        logoH: logoH,
-        cx: cx,
-        cy: cy,
-      };
-    };
-
-    var buildParticlesFromImage = function () {
-      if (!logoBitmap) return [];
-      var img = logoBitmap.canvas;
-      var rect = canvas.getBoundingClientRect();
-      var w = Math.max(1, rect.width);
-      var h = Math.max(1, rect.height);
-      layout = getLogoLayout(w, h);
-      layout.sourceCrop = logoBitmap.crop;
+      box = { x: (W - w) / 2, y: (H - h) / 2, w: w, h: h };
 
       var off = document.createElement("canvas");
-      off.width = Math.max(1, Math.floor(layout.logoW));
-      off.height = Math.max(1, Math.floor(layout.logoH));
-      var octx = off.getContext("2d", { willReadFrequently: true });
-      if (!octx) return [];
+      off.width = Math.max(1, Math.floor(w));
+      off.height = Math.max(1, Math.floor(h));
+      var ox = off.getContext("2d", { willReadFrequently: true });
+      ox.drawImage(sprite, 0, 0, off.width, off.height);
+      var d = ox.getImageData(0, 0, off.width, off.height).data;
 
-      octx.imageSmoothingEnabled = true;
-      octx.imageSmoothingQuality = "high";
-      octx.clearRect(0, 0, off.width, off.height);
-      var cr = layout.sourceCrop;
-      octx.drawImage(img, cr.sx, cr.sy, cr.sw, cr.sh, 0, 0, off.width, off.height);
-
-      var imageData = octx.getImageData(0, 0, off.width, off.height);
-      var data = imageData.data;
-
-      var step = Math.max(2, config.sampleStep);
+      var step = w < 420 ? 3 : 4;
       var targets = [];
       for (var y = 0; y < off.height; y += step) {
         for (var x = 0; x < off.width; x += step) {
-          var i = (y * off.width + x) * 4;
-          var a = data[i + 3];
-          if (a < 28) continue;
-          targets.push({
-            x: layout.drawX + x,
-            y: layout.drawY + y,
-            a: a / 255,
-          });
+          var a = d[(y * off.width + x) * 4 + 3];
+          if (a > 28) targets.push([box.x + x, box.y + y, a / 255]);
         }
       }
-
-      if (!targets.length) return [];
-
-      var count = targets.length;
-      if (count > config.maxParticles) {
-        var takeEvery = Math.ceil(count / config.maxParticles);
-        var reducedTargets = [];
-        for (var t = 0; t < count; t += takeEvery) reducedTargets.push(targets[t]);
-        targets = reducedTargets;
+      var MAX = 4200;
+      if (targets.length > MAX) {
+        var every = Math.ceil(targets.length / MAX);
+        targets = targets.filter(function (_, i) {
+          return i % every === 0;
+        });
       }
 
-      var rand = mulberry32(1337);
-      var built = new Array(targets.length);
-      for (var p = 0; p < targets.length; p++) {
-        var target = targets[p];
-        var angle = rand() * Math.PI * 2;
-        var radius = (Math.min(w, h) * 0.45) * (0.25 + rand() * 0.95);
-        var sx = layout.cx + Math.cos(angle) * radius + (rand() - 0.5) * 80;
-        var sy = layout.cy + Math.sin(angle) * radius + (rand() - 0.5) * 80;
-        built[p] = {
-          sx: sx,
-          sy: sy,
-          tx: target.x,
-          ty: target.y,
-          jitter: rand() * 2.5,
-          alpha: 0.4 + 0.6 * target.a,
+      var rand = seeded(1337);
+      var cx = W / 2;
+      var cy = H / 2;
+      particles = targets.map(function (t) {
+        var ang = rand() * Math.PI * 2;
+        var rad = Math.min(W, H) * 0.5 * (0.25 + rand() * 0.95);
+        return {
+          sx: cx + Math.cos(ang) * rad + (rand() - 0.5) * 90,
+          sy: cy + Math.sin(ang) * rad + (rand() - 0.5) * 90,
+          tx: t[0],
+          ty: t[1],
+          a: 0.4 + 0.6 * t[2],
+          j: rand() * 2.5,
         };
-      }
-      return built;
+      });
     };
 
-    var tCrossfadeStart = config.gatherMs + config.holdMs;
-    var tCrossfadeEnd = tCrossfadeStart + config.crossfadeMs;
-
-    var finishGate = function () {
-      gate.classList.add("is-done");
-      dismissHomeIntro();
-      try {
-        canvas.width = 0;
-        canvas.height = 0;
-      } catch (e2) {
-        /* ignore */
-      }
-    };
-
-    var syncPanelLogos = function () {
-      if (!logoBitmap || !logoBitmap.canvas) return;
-      var dataUrl;
-      try {
-        dataUrl = logoBitmap.canvas.toDataURL("image/png");
-      } catch (e) {
-        return;
-      }
-      var logos = gate.querySelectorAll(".home-intro-gate__logo");
-      for (var i = 0; i < logos.length; i++) {
-        logos[i].src = dataUrl;
-        logos[i].style.aspectRatio =
-          config.logoFrameAspect > 0 ? String(config.logoFrameAspect) : "377 / 150";
-      }
-    };
-
-    var openSplit = function () {
-      if (splitStarted) return;
-      splitStarted = true;
-      sequenceEnded = true;
-      if (raf) window.cancelAnimationFrame(raf);
-      raf = 0;
-
-      syncPanelLogos();
-      gate.classList.add("is-logo-ready");
-      /* Força reflow para a transição das metades arrancar a seguir */
-      void gate.offsetWidth;
-      gate.classList.add("is-opening");
-
-      window.setTimeout(finishGate, config.splitMs + 40);
-    };
-
-    var abortIntro = function () {
-      sequenceEnded = true;
-      if (raf) window.cancelAnimationFrame(raf);
-      raf = 0;
-      gate.classList.add("is-logo-ready", "is-opening", "is-done");
-      dismissHomeIntro();
-    };
-
+    var t0 = 0;
     var render = function (now) {
-      if (sequenceEnded) return;
-      if (!startedAt) startedAt = now;
-      var t = now - startedAt;
+      if (finished) return;
+      if (!t0) t0 = now;
+      var t = now - t0;
+      var g = clamp01(t / GATHER);
+      var pos = easeOut(g);
+      var cross = easeInOut((t - GATHER - HOLD) / FADE);
 
-      var gatherT = clamp01(t / config.gatherMs);
-      var progress = easeOutCubic(gatherT);
-      var crossU = clamp01((t - tCrossfadeStart) / config.crossfadeMs);
-      var crossEase = easeInOutCubic(crossU);
-      var particleMult = 1 - crossEase;
-      var bitmapAlpha = crossEase;
-
-      ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "high";
-
-      if (particles.length && particleMult > 0.001) {
-        ctx.save();
-        ctx.fillStyle = "#000000";
+      ctx.clearRect(0, 0, W, H);
+      if (cross < 1) {
+        ctx.fillStyle = "#000";
         for (var i = 0; i < particles.length; i++) {
-          var pt = particles[i];
-          var x = pt.sx + (pt.tx - pt.sx) * progress;
-          var y = pt.sy + (pt.ty - pt.sy) * progress;
-          if (gatherT < 1) {
-            x += Math.sin(now * 0.012 + i) * pt.jitter * (1 - gatherT);
-            y += Math.cos(now * 0.011 + i) * pt.jitter * (1 - gatherT);
+          var p = particles[i];
+          var x = p.sx + (p.tx - p.sx) * pos;
+          var y = p.sy + (p.ty - p.sy) * pos;
+          if (g < 1) {
+            x += Math.sin(now * 0.012 + i) * p.j * (1 - g);
+            y += Math.cos(now * 0.011 + i) * p.j * (1 - g);
           }
-          ctx.globalAlpha = particleMult * pt.alpha;
-          ctx.fillRect(x, y, config.particleSize, config.particleSize);
+          ctx.globalAlpha = p.a * (1 - cross);
+          ctx.fillRect(x, y, 2.1, 2.1);
         }
-        ctx.restore();
       }
-
-      if (bitmapAlpha > 0.001 && logoBitmap) {
-        ctx.save();
-        ctx.globalAlpha = bitmapAlpha;
-        var crB = layout.sourceCrop;
-        ctx.drawImage(
-          logoBitmap.canvas,
-          crB.sx,
-          crB.sy,
-          crB.sw,
-          crB.sh,
-          layout.drawX,
-          layout.drawY,
-          layout.logoW,
-          layout.logoH
-        );
-        ctx.restore();
+      if (cross > 0) {
+        ctx.globalAlpha = cross;
+        ctx.drawImage(sprite, box.x, box.y, box.w, box.h);
       }
+      ctx.globalAlpha = 1;
+      setProgress(clamp01(t / TOTAL));
 
-      if (t >= tCrossfadeEnd) {
-        openSplit();
+      if (t >= TOTAL) {
+        window.setTimeout(finish, 120);
         return;
       }
-
       raf = window.requestAnimationFrame(render);
     };
 
-    setSize();
+    /* Logo em alta resolução a partir do SVG */
+    fetch(LOGO_SRC)
+      .then(function (res) {
+        if (!res.ok) throw new Error("logo");
+        return res.text();
+      })
+      .then(function (svg) {
+        var sized = svg.replace(/<!DOCTYPE[\s\S]*?>/i, "").replace(/<svg\b[\s\S]*?>/i, function (tag) {
+          var vb = /viewBox="([^"]+)"/.exec(tag);
+          return (
+            '<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="' +
+            (vb ? vb[1] : "0 0 1254 1254") +
+            '" preserveAspectRatio="xMidYMid meet">'
+          );
+        });
+        var url = URL.createObjectURL(new Blob([sized], { type: "image/svg+xml;charset=utf-8" }));
+        var img = new Image();
+        img.onload = function () {
+          URL.revokeObjectURL(url);
+          sprite = makeSprite(img);
+          if (!sprite) return finish();
+          build();
+          raf = window.requestAnimationFrame(render);
+        };
+        img.onerror = function () {
+          URL.revokeObjectURL(url);
+          finish();
+        };
+        img.src = url;
+      })
+      .catch(finish);
+  }
 
-    loadSharpSvg(
-      function (image) {
-        logoBitmap = prepareLogoSprite(image);
-        if (!logoBitmap) {
-          abortIntro();
-          return;
-        }
-        particles = buildParticlesFromImage();
-        startedAt = 0;
-        sequenceEnded = false;
-        canvas.style.visibility = "visible";
-        raf = window.requestAnimationFrame(render);
-      },
-      function () {
-        abortIntro();
-      }
-    );
-
-    var onResize = function () {
-      if (sequenceEnded || splitStarted) return;
-      setSize();
-      if (logoBitmap) {
-        particles = buildParticlesFromImage();
-      }
-    };
-
-    window.addEventListener("resize", onResize);
-    window.addEventListener("pagehide", function () {
-      if (!splitStarted) abortIntro();
-    }, { once: true });
+  /* ---------- Intro da home ---------- */
+  var markReady = function () {
+    doc.classList.add("ready");
+    document.querySelectorAll("[data-hero-split]").forEach(function (el) {
+      el.classList.add("in");
+    });
   };
 
-  if (introCanvas && introGate && !homeIntroSkipped) {
-    runHomeIntroPixels(introCanvas, introGate);
-  } else if (introGate && homeIntroSkipped) {
-    introGate.classList.add("is-done");
+  var intro = document.querySelector("[data-intro]");
+  if (intro && !doc.classList.contains("no-intro") && !reduced) {
+    runIntro(intro, markReady);
+  } else {
+    if (intro) intro.style.display = "none";
+    markReady();
   }
 
-  /* Ao sair da home para outra página do site, marca navegação interna. */
-  if (home) {
-    document.addEventListener(
-      "click",
-      function (e) {
-        var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
-        if (!a) return;
-        var href = a.getAttribute("href");
-        if (!href || href.charAt(0) === "#" || href.indexOf("mailto:") === 0 || href.indexOf("tel:") === 0) {
-          return;
-        }
-        try {
-          var url = new URL(a.href, location.href);
-          if (url.origin !== location.origin) return;
-          var file = url.pathname.split("/").pop() || "";
-          var isHome = file === "" || file === "index.html";
-          if (!isHome) markInternalNav();
-        } catch (err) {
-          /* ignore */
-        }
-      },
-      true
-    );
-  }
-
-  if (revealEls.length) {
-    var io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) {
-            e.target.classList.add("is-visible");
-            return;
-          }
-
-          if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-reveal-toggle")) return;
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
-    );
-
-    revealEls.forEach(function (el) {
-      io.observe(el);
-    });
-  }
-
-  if (processTimeline) {
-    var processTicking = false;
-
-    var clamp01 = function (x) {
-      return x < 0 ? 0 : x > 1 ? 1 : x;
-    };
-
-    var renderProcess = function () {
-      var rect = processTimeline.getBoundingClientRect();
-      var viewportCenter = window.innerHeight * 0.5;
-      var available = Math.max(rect.height, 1);
-      var progress = (viewportCenter - rect.top) / available;
-      var p = clamp01(progress);
-      processTimeline.style.setProperty("--process-progress", p.toFixed(4));
-
-      if (processSteps && processSteps.length) {
-        for (var i = 0; i < processSteps.length; i++) {
-          var el = processSteps[i];
-          var stepRect = el.getBoundingClientRect();
-          var stepCenter = stepRect.top + stepRect.height * 0.5;
-          var stepP = (stepCenter - rect.top) / available;
-          if (stepP <= p + 0.01) el.classList.add("is-visible");
-          else el.classList.remove("is-visible");
-        }
-      }
-      processTicking = false;
-    };
-
-    var onProcessScroll = function () {
-      if (processTicking) return;
-      processTicking = true;
-      window.requestAnimationFrame(renderProcess);
-    };
-
-    renderProcess();
-    window.addEventListener("scroll", onProcessScroll, { passive: true });
-    window.addEventListener("resize", renderProcess);
-  }
-
-  if (teamTrack && teamTrack.children.length > 1) {
-    var slideCount = teamTrack.children.length;
-    var teamIdx = 0;
-    window.setInterval(function () {
-      teamIdx = (teamIdx + 1) % slideCount;
-      teamTrack.style.transform = "translateX(-" + (teamIdx * (100 / slideCount)) + "%)";
-    }, 3000);
-  }
-
-  var equipaTabs = document.querySelector("[data-equipa-tabs]");
-  if (equipaTabs) {
-    var tabButtons = Array.prototype.slice.call(
-      equipaTabs.querySelectorAll("[data-equipa-tab]")
-    );
-    var tabPanels = Array.prototype.slice.call(
-      equipaTabs.querySelectorAll("[data-equipa-panel]")
-    );
-
-    var activateEquipaTab = function (id, focusTab) {
-      tabButtons.forEach(function (btn) {
-        var selected = btn.getAttribute("data-equipa-tab") === id;
-        btn.classList.toggle("is-active", selected);
-        btn.setAttribute("aria-selected", selected ? "true" : "false");
-        btn.tabIndex = selected ? 0 : -1;
-        if (selected && focusTab) btn.focus();
-      });
-      tabPanels.forEach(function (panel) {
-        var active = panel.getAttribute("data-equipa-panel") === id;
-        panel.classList.toggle("is-active", active);
-        if (active) panel.removeAttribute("hidden");
-        else panel.setAttribute("hidden", "");
-      });
-    };
-
-    tabButtons.forEach(function (btn, index) {
-      btn.addEventListener("click", function () {
-        activateEquipaTab(btn.getAttribute("data-equipa-tab"), false);
-      });
-
-      btn.addEventListener("keydown", function (e) {
-        var nextIndex = index;
-        if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-          nextIndex = (index + 1) % tabButtons.length;
-        } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-          nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;
-        } else if (e.key === "Home") {
-          nextIndex = 0;
-        } else if (e.key === "End") {
-          nextIndex = tabButtons.length - 1;
-        } else {
-          return;
-        }
-        e.preventDefault();
-        activateEquipaTab(tabButtons[nextIndex].getAttribute("data-equipa-tab"), true);
-      });
-    });
+  /* Depois de visitar outra página do site, a home salta a intro */
+  if (!isHome) {
+    try {
+      sessionStorage.setItem("cora-skip-intro", "1");
+    } catch (e) {
+      /* ignore */
+    }
   }
 })();

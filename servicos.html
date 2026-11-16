@@ -1,309 +1,305 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Serviços — CO:RA</title>
-  <meta name="description" content="Quatro áreas. Uma forma de avançar. Brand &amp; Growth, Digital Solutions, Business Development e Startup &amp; Innovation." />
+  <meta name="description" content="Quatro áreas. Uma forma de avançar. Brand & Growth, Digital Solutions, Business Development e Startup & Innovation." />
+  <meta name="theme-color" content="#f7a98e" />
+  <link rel="icon" href="logocurto.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <script>document.documentElement.classList.add("js");</script>
 </head>
-<body>
-  <header class="site-header" data-header>
-    <div class="header-inner">
-      <a href="index.html" class="logo" aria-label="CO:RA — Página inicial">
-        <span class="logo-crop logo-crop--header">
-          <img src="logo-header.svg" alt="" class="logo__img" width="1080" height="424" decoding="async" />
-        </span>
+<body class="">
+
+  <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="hdr" data-header>
+    <div class="hdr__bar">
+      <a href="index.html" class="hdr__logo" aria-label="CO:RA — Home">
+        <img src="logo-header.svg" alt="" width="1080" height="424" decoding="async" />
       </a>
-      <button
-        type="button"
-        class="nav-toggle"
-        data-nav-toggle
-        aria-controls="nav-principal"
-        aria-expanded="false"
-      >
-        <span class="visually-hidden">Abrir menu</span>
-        <span class="nav-toggle__bars" aria-hidden="true"></span>
-      </button>
-      <nav class="nav-main" id="nav-principal" data-nav-main aria-label="Navegação principal">
-        <a href="index.html" class="nav-home">Home</a>
-        <a href="sobre.html">Sobre Nós</a>
-        <a href="sobre.html#equipa">Equipa</a>
-        <a href="servicos.html" aria-current="page">Serviços</a>
-        <a href="projetos.html">Projetos</a>
-        <a href="community.html">Community</a>
-        <a href="recrutamento.html">Recrutamento</a>
-        <a href="contacto.html" class="nav-cta">Contacto</a>
+      <nav class="nav" aria-label="Navegação principal">
+          <a class="nav__link" href="index.html">Home</a>
+          <div class="nav__item">
+            <a class="nav__link" href="sobre.html">Sobre Nós <svg class="nav__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <div class="nav__sub">
+              <a href="sobre.html#quem-somos">Quem Somos</a>
+              <a href="sobre.html#movimento-junior">Movimento Júnior</a>
+            </div>
+          </div>
+          <a class="nav__link" href="equipa.html">Equipa</a>
+          <div class="nav__item">
+            <a class="nav__link" href="servicos.html" aria-current="page">Serviços <svg class="nav__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <div class="nav__sub">
+              <a href="servicos.html#brand-growth">Brand &amp; Growth</a>
+              <a href="servicos.html#digital-solutions">Digital Solutions</a>
+              <a href="servicos.html#business-development">Business Development</a>
+              <a href="servicos.html#startup-innovation">Startup &amp; Innovation</a>
+              <a href="servicos.html#nosso-metodo">O Nosso Método</a>
+            </div>
+          </div>
+          <div class="nav__item">
+            <a class="nav__link" href="projetos.html">Projetos <svg class="nav__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <div class="nav__sub">
+              <a href="projetos.html#foca">CO:RA × FOCA</a>
+            </div>
+          </div>
+          <div class="nav__item">
+            <a class="nav__link" href="community.html">Community <svg class="nav__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <div class="nav__sub">
+              <a href="community.html#community-estudantes">Estudantes</a>
+              <a href="community.html#community-empresas">Empresas</a>
+            </div>
+          </div>
+          <a class="nav__link" href="recrutamento.html">Recrutamento</a>
       </nav>
+      <a class="btn nav__cta" href="contacto.html">Contacto</a>
+      <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><span></span><span></span></button>
     </div>
   </header>
+  <div class="mnav" id="menu-movel" data-mnav aria-hidden="true" inert>
+    <nav aria-label="Menu">
+      <ul class="mnav__list">
+        <li><a class="mnav__link" href="index.html">Home</a></li>
+        <li><a class="mnav__link" href="sobre.html">Sobre Nós</a></li>
+        <li><a class="mnav__link" href="equipa.html">Equipa</a></li>
+        <li><a class="mnav__link" href="servicos.html" aria-current="page">Serviços</a></li>
+        <li><a class="mnav__link" href="projetos.html">Projetos</a></li>
+        <li><a class="mnav__link" href="community.html">Community</a></li>
+        <li><a class="mnav__link" href="recrutamento.html">Recrutamento</a></li>
+      </ul>
+    </nav>
+    <a class="btn mnav__cta" href="contacto.html">Contacto <span class="btn__ico" aria-hidden="true">→</span></a>
+  </div>
 
-  <main class="page-servicos page-editorial" id="servicos">
-    <header class="page-hero sobre-hero editorial-hero">
-      <p class="sobre-hero__eyebrow">Serviços</p>
-      <h1 class="sobre-hero__title">Quatro áreas.<br /><span class="accent-dark">Uma forma de avançar.</span></h1>
-      <p class="lead sobre-hero__lead">
-        Combinamos marketing, tecnologia, investigação e inovação conforme o desafio. Não partimos de uma lista fechada: começamos por perceber o que precisas.
-      </p>
-      <span class="sobre-hero__rule" aria-hidden="true"></span>
+  <main id="conteudo">
+    
+    <header class="phero">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>O que fazemos / Serviços</p>
+        <div class="phero__body">
+          <h1 class="title phero__title" data-split>Quatro áreas. <em>Uma forma de avançar.</em></h1>
+          <div data-reveal style="--i:3">
+            <p class="lead">Combinamos marketing, tecnologia, investigação e inovação conforme o desafio. Começamos sempre por perceber o que cada organização precisa.</p>
+            
+          </div>
+        </div>
+      </div>
     </header>
 
-    <nav class="servicos-index reveal" aria-label="Áreas de serviço">
-      <a href="#brand-growth"><b>01</b><span>Brand &amp; Growth</span></a>
-      <a href="#digital-solutions"><b>02</b><span>Digital Solutions</span></a>
-      <a href="#business-development"><b>03</b><span>Business Development</span></a>
-      <a href="#startup-innovation"><b>04</b><span>Startup &amp; Innovation</span></a>
-    </nav>
 
-    <div class="servicos-v7">
-      <article class="service-panel always-visible reveal" id="brand-growth">
-        <div class="service-intro">
+    <section class="sec" aria-label="Áreas de serviço">
+      <div class="wrap svc">
+        <nav class="svc__index" data-svc-index aria-label="Áreas de serviço">
+          <a href="#brand-growth"><b>01</b><span>Brand <span class="amp">&amp;</span> Growth</span></a>
+          <a href="#digital-solutions"><b>02</b><span>Digital Solutions</span></a>
+          <a href="#business-development"><b>03</b><span>Business Development</span></a>
+          <a href="#startup-innovation"><b>04</b><span>Startup <span class="amp">&amp;</span> Innovation</span></a>
+          <a href="#nosso-metodo"><b>05</b><span>O Nosso Método</span></a>
+        </nav>
+        <div>
+          
+          <article class="panel" id="brand-growth">
+            <div class="panel__head">
+              <div>
+                <span class="panel__label" data-reveal>01 / Brand &amp; Growth</span>
+                <h2 class="h2" data-split>Identidade, conteúdo <em>e presença.</em></h2>
+                <p data-reveal style="--i:2">Definimos a mensagem antes de escolher o canal. Identidade, conteúdo e distribuição devem trabalhar em conjunto.</p>
+              </div>
+            </div>
+            <figure class="pic panel__pic" data-reveal><img src="images/fotos/sessao-fotografica.jpg" alt="Sessão fotográfica na rua, no Porto" width="1600" height="1066" loading="lazy" decoding="async" /></figure>
+            <ul class="items" data-stagger>
+              <li class="item" data-reveal>
+                <span class="item__num">01</span>
+                <div><strong>Estratégia e presença digital</strong><p>Posicionamento, públicos, objetivos e canais adequados à marca.</p></div>
+              </li>
+              <li class="item" data-reveal>
+                <span class="item__num">02</span>
+                <div><strong>Conteúdo para redes sociais</strong><p>Publicações, stories e vídeos curtos adaptados a cada plataforma.</p></div>
+              </li>
+              <li class="item" data-reveal>
+                <span class="item__num">03</span>
+                <div><strong>Gestão de redes sociais</strong><p>Planeamento editorial, publicação, acompanhamento e otimização.</p></div>
+              </li>
+              <li class="item" data-reveal>
+                <span class="item__num">04</span>
+                <div><strong>Publicidade digital</strong><p>Campanhas segmentadas e acompanhamento de resultados.</p></div>
+              </li>
+              <li class="item" data-reveal>
+                <span class="item__num">05</span>
+                <div><strong>Fotografia e vídeo promocional</strong><p>Produção visual para marcas, produtos e campanhas.</p></div>
+              </li>
+              <li class="item" data-reveal>
+                <span class="item__num">06</span>
+                <div><strong>Eventos e ativações de Marca</strong><p>Cartazes, eventos e experiências de contacto com o público.</p></div>
+              </li>
+            </ul>
+          </article>
+          <article class="panel" id="digital-solutions">
+            <div class="panel__head">
+              <div>
+                <span class="panel__label" data-reveal>02 / Digital Solutions</span>
+                <h2 class="h2" data-split>Tecnologia ao serviço de <em>cada desafio.</em></h2>
+                
+              </div>
+            </div>
+            <figure class="pic panel__pic" data-reveal><img src="images/fotos/equipa-portateis.jpg" alt="Duas estudantes a trabalhar em portáteis" width="1600" height="1066" loading="lazy" decoding="async" /></figure>
+            <ul class="items" data-stagger>
+              <li class="item" data-reveal>
+                <span class="item__num">01</span>
+                <div><strong>Sistema ERP</strong><p>Centralização de clientes, operações, stock e informação de gestão.</p></div>
+              </li>
+              <li class="item" data-reveal>
+                <span class="item__num">02</span>
+                <div><strong>Dashboard de indicadores</strong><p>Painéis de KPI para acompanhar desempenho e apoiar decisões.</p></div>
+              </li>
+              <li class="item" data-reveal>
+                <span class="item__num">03</span>
+                <div><strong>Sistema CRM</strong><p>Organização de contactos, oportunidades e acompanhamento comercial.</p></div>
+              </li>
+              <li class="item" data-reveal>
+                <span class="item__num">04</span>
+                <div><strong>Website institucional</strong><p>Presença digital acessível e orientada para objetivos, com SEO e funcionalidades à medida.</p></div>
+              </li>
+              <li class="item" data-reveal>
+                <span class="item__num">05</span>
+                <div><strong>Automação de processos</strong><p>Integração de ferramentas e redução de tarefas repetitivas.</p></div>
+              </li>
+              <li class="item" data-reveal>
+                <span class="item__num">06</span>
+                <div><strong>Loja online</strong><p>Venda digital com gestão de produtos, encomendas e pagamentos.</p></div>
+              </li>
+            </ul>
+          </article>
+          <article class="panel" id="business-development">
+            <div class="panel__head">
+              <div>
+                <span class="panel__label" data-reveal>03 / Business Development</span>
+                <h2 class="h2" data-split>Compreender antes de <em>decidir.</em></h2>
+                <p data-reveal style="--i:2">Investigamos pessoas, comportamentos e oportunidades para reduzir incerteza. O objetivo é transformar informação em escolhas mais fundamentadas.</p>
+              </div>
+            </div>
+            <figure class="pic panel__pic" data-reveal><img src="images/fotos/discussao-em-sala.jpg" alt="Equipa da CO:RA a discutir um projeto em sala" width="1600" height="1066" loading="lazy" decoding="async" /></figure>
+            <ul class="items" data-stagger>
+              <li class="item" data-reveal>
+                <span class="item__num">01</span>
+                <div><strong>Investigação de utilizadores</strong><p>Entrevistas e focus groups para testar conceitos e recolher feedback.</p></div>
+              </li>
+              <li class="item" data-reveal>
+                <span class="item__num">02</span>
+                <div><strong>Testes no terreno</strong><p>Observação e contacto direto com consumidores em contexto real.</p></div>
+              </li>
+              <li class="item" data-reveal>
+                <span class="item__num">03</span>
+                <div><strong>Inquéritos e tendências</strong><p>Questionários e leitura de padrões de satisfação e preferência.</p></div>
+              </li>
+              <li class="item" data-reveal>
+                <span class="item__num">04</span>
+                <div><strong>Orientação estrutural inicial</strong><p>Apoio a decisões de arranque, sem substituir aconselhamento jurídico.</p></div>
+              </li>
+            </ul>
+          </article>
+          <article class="panel" id="startup-innovation">
+            <div class="panel__head">
+              <div>
+                <span class="panel__label" data-reveal>04 / Startup &amp; Innovation</span>
+                <h2 class="h2" data-split>Dar estrutura <em>ao início.</em></h2>
+                <p data-reveal style="--i:2">Acompanhamos ideias ainda em construção: clarificar a proposta, testar hipóteses e preparar o passo seguinte.</p>
+              </div>
+            </div>
+            <figure class="pic panel__pic" data-reveal><img src="images/fotos/IMG_6901.JPG" alt="Conversa entre membros da CO:RA numa sessão de trabalho" width="5184" height="3456" loading="lazy" decoding="async" /></figure>
+            <ul class="items" data-stagger>
+              <li class="item" data-reveal>
+                <span class="item__num">01</span>
+                <div><strong>Validação de ideias</strong><p>Problema, solução, público e proposta de valor postos à prova.</p></div>
+              </li>
+              <li class="item" data-reveal>
+                <span class="item__num">02</span>
+                <div><strong>Conceito e marca</strong><p>Nome, identidade, posicionamento e lógica de lançamento.</p></div>
+              </li>
+              <li class="item" data-reveal>
+                <span class="item__num">03</span>
+                <div><strong>Pitch e apresentação</strong><p>Narrativa, materiais de apresentação e preparação com feedback.</p></div>
+              </li>
+              <li class="item" data-reveal>
+                <span class="item__num">04</span>
+                <div><strong>Ecossistema e crescimento</strong><p>Orientação para programas, incubadoras, MVP e parcerias.</p></div>
+              </li>
+              <li class="item" data-reveal>
+                <span class="item__num">05</span>
+                <div><strong>Sessões de ideação</strong><p>Dinâmicas colaborativas para desenvolver soluções concretas.</p></div>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--grey sheet" id="nosso-metodo" aria-labelledby="metodo-title">
+      <div class="wrap">
+        <div class="sec-head sec-head--split">
           <div>
-            <span class="service-label">01 / BRAND &amp; GROWTH</span>
-            <h2>Da marca ao crescimento.</h2>
-            <p>Definimos a mensagem antes do canal. Criamos identidades, conteúdos e campanhas para comunicar com coerência e construir relação com o público.</p>
+            <p class="eyebrow" data-reveal>O nosso método</p>
+            <h2 class="h2" id="metodo-title" style="margin-top:1.25rem" data-split>Da conversa <em>à entrega.</em></h2>
           </div>
         </div>
-        <div class="service-items">
-          <div class="service-item">
-            <span>01</span>
-            <div>
-              <strong>Estratégia e presença digital</strong>
-              <p>Posicionamento, públicos, objetivos e canais adequados à marca.</p>
-            </div>
-          </div>
-          <div class="service-item">
-            <span>02</span>
-            <div>
-              <strong>Conteúdo para redes sociais</strong>
-              <p>Publicações, stories e vídeos curtos adaptados a cada plataforma.</p>
-            </div>
-          </div>
-          <div class="service-item">
-            <span>03</span>
-            <div>
-              <strong>Gestão de redes sociais</strong>
-              <p>Planeamento editorial, publicação, acompanhamento e otimização.</p>
-            </div>
-          </div>
-          <div class="service-item">
-            <span>04</span>
-            <div>
-              <strong>Publicidade digital</strong>
-              <p>Campanhas segmentadas, criativos e análise de desempenho.</p>
-            </div>
-          </div>
-          <div class="service-item">
-            <span>05</span>
-            <div>
-              <strong>Fotografia e vídeo promocional</strong>
-              <p>Produção visual para marcas, produtos e campanhas.</p>
-            </div>
-          </div>
-          <div class="service-item">
-            <span>06</span>
-            <div>
-              <strong>Materiais e ativações</strong>
-              <p>Peças gráficas, eventos e experiências de contacto com o público.</p>
-            </div>
-          </div>
+        <ol class="method__track" data-method data-progress="center">
+          <span class="method__fill" aria-hidden="true"></span>
+          <li class="step"><b>01</b><strong>Ouvir</strong><small>Compreender o contexto.</small></li>
+          <li class="step"><b>02</b><strong>Definir</strong><small>Alinhar objetivos e âmbito.</small></li>
+          <li class="step"><b>03</b><strong>Reunir</strong><small>Juntar as competências.</small></li>
+          <li class="step"><b>04</b><strong>Propor</strong><small>Apresentar plano e condições.</small></li>
+          <li class="step"><b>05</b><strong>Desenvolver</strong><small>Executar e acompanhar.</small></li>
+          <li class="step"><b>06</b><strong>Validar</strong><small>Rever e integrar feedback.</small></li>
+          <li class="step"><b>07</b><strong>Entregar</strong><small>Concluir e avaliar.</small></li>
+        </ol>
+        <div class="method__cta" data-reveal>
+          <a class="btn btn--peach" href="contacto.html" >Vamos falar sobre o teu projeto <span class="btn__ico" aria-hidden="true">→</span></a>
         </div>
-      </article>
-
-      <article class="service-panel always-visible reveal" id="digital-solutions">
-        <div class="service-intro">
-          <div>
-            <span class="service-label">02 / DIGITAL SOLUTIONS</span>
-            <h2>Tecnologia ao serviço de cada desafio.</h2>
-            <p>Ferramentas digitais que organizam informação, simplificam operações e tornam os processos mais claros, pensadas a partir de quem as usa.</p>
-          </div>
-        </div>
-        <div class="service-items">
-          <div class="service-item">
-            <span>01</span>
-            <div>
-              <strong>Sistemas ERP</strong>
-              <p>Centralização de operações, clientes, stock e informação de gestão.</p>
-            </div>
-          </div>
-          <div class="service-item">
-            <span>02</span>
-            <div>
-              <strong>Dashboards de indicadores</strong>
-              <p>Painéis de KPI para acompanhar desempenho e apoiar decisões.</p>
-            </div>
-          </div>
-          <div class="service-item">
-            <span>03</span>
-            <div>
-              <strong>Sistemas CRM</strong>
-              <p>Organização de contactos, oportunidades e acompanhamento comercial.</p>
-            </div>
-          </div>
-          <div class="service-item">
-            <span>04</span>
-            <div>
-              <strong>Websites institucionais</strong>
-              <p>Presença digital acessível e orientada para objetivos, com SEO e funcionalidades à medida.</p>
-            </div>
-          </div>
-          <div class="service-item">
-            <span>05</span>
-            <div>
-              <strong>Automação de processos</strong>
-              <p>Integração de ferramentas e redução de tarefas repetitivas.</p>
-            </div>
-          </div>
-          <div class="service-item">
-            <span>06</span>
-            <div>
-              <strong>Lojas online</strong>
-              <p>Experiências de venda digital com produtos, encomendas e pagamentos.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="service-panel always-visible reveal" id="business-development">
-        <div class="service-intro">
-          <div>
-            <span class="service-label">03 / BUSINESS DEVELOPMENT</span>
-            <h2>Compreender antes de decidir.</h2>
-            <p>Investigamos necessidades, comportamentos e oportunidades para fundamentar decisões e testar soluções antes de avançar.</p>
-          </div>
-        </div>
-        <div class="service-items">
-          <div class="service-item">
-            <span>01</span>
-            <div>
-              <strong>Investigação de utilizadores</strong>
-              <p>Entrevistas e focus groups para compreender necessidades e testar conceitos.</p>
-            </div>
-          </div>
-          <div class="service-item">
-            <span>02</span>
-            <div>
-              <strong>Testes no terreno</strong>
-              <p>Observação e contacto com consumidores em contexto real.</p>
-            </div>
-          </div>
-          <div class="service-item">
-            <span>03</span>
-            <div>
-              <strong>Inquéritos e tendências</strong>
-              <p>Questionários, recolha de feedback e identificação de padrões.</p>
-            </div>
-          </div>
-          <div class="service-item">
-            <span>04</span>
-            <div>
-              <strong>Orientação estrutural inicial</strong>
-              <p>Apoio ao enquadramento de decisões de arranque, sem substituir aconselhamento jurídico.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="service-panel always-visible reveal" id="startup-innovation">
-        <div class="service-intro">
-          <div>
-            <span class="service-label">04 / STARTUP &amp; INNOVATION</span>
-            <h2>Dar estrutura ao início.</h2>
-            <p>Apoiamos ideias em construção, da definição do problema aos primeiros testes e aos passos seguintes.</p>
-          </div>
-        </div>
-        <div class="service-items">
-          <div class="service-item">
-            <span>01</span>
-            <div>
-              <strong>Validação de ideias</strong>
-              <p>Análise do problema, público, solução e proposta de valor.</p>
-            </div>
-          </div>
-          <div class="service-item">
-            <span>02</span>
-            <div>
-              <strong>Conceito e marca</strong>
-              <p>Nome, posicionamento, identidade e lógica de lançamento.</p>
-            </div>
-          </div>
-          <div class="service-item">
-            <span>03</span>
-            <div>
-              <strong>Pitch e apresentação</strong>
-              <p>Narrativa, materiais de apresentação e preparação com feedback.</p>
-            </div>
-          </div>
-          <div class="service-item">
-            <span>04</span>
-            <div>
-              <strong>Ecossistema e crescimento</strong>
-              <p>Orientação para programas, incubadoras, MVP e parcerias.</p>
-            </div>
-          </div>
-          <div class="service-item">
-            <span>05</span>
-            <div>
-              <strong>Sessões de ideação</strong>
-              <p>Dinâmicas colaborativas para explorar e desenvolver soluções.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <section class="method reveal" aria-labelledby="method-heading">
-        <span class="service-label">O nosso método</span>
-        <h2 id="method-heading">Da conversa à entrega.</h2>
-        <div class="method-track">
-          <div class="method-step"><b>01</b><strong>Ouvir</strong><small>Compreender o contexto.</small></div>
-          <div class="method-step"><b>02</b><strong>Definir</strong><small>Alinhar objetivos e âmbito.</small></div>
-          <div class="method-step"><b>03</b><strong>Reunir</strong><small>Juntar as competências.</small></div>
-          <div class="method-step"><b>04</b><strong>Propor</strong><small>Apresentar plano e condições.</small></div>
-          <div class="method-step"><b>05</b><strong>Desenvolver</strong><small>Executar e acompanhar.</small></div>
-          <div class="method-step"><b>06</b><strong>Validar</strong><small>Rever e integrar feedback.</small></div>
-          <div class="method-step"><b>07</b><strong>Entregar</strong><small>Concluir e avaliar.</small></div>
-        </div>
-        <a class="btn editorial-btn" href="contacto.html">Falar sobre o teu projeto →</a>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-sheen" aria-hidden="true"></div>
-    <div class="footer-main">
-      <div class="footer-brand">
-        <img class="footer-brand__word" src="logocurto.png" alt="CO:RA" width="195" height="186" decoding="async" />
-        <p class="footer-brand__line">Porto Students' Digital Innovation</p>
-        <p class="footer-brand__tag">Create Opportunities, Raise Ambitions.</p>
-      </div>
-      <nav class="footer-nav" aria-labelledby="footer-nav-heading">
-        <div class="footer-nav__title-wrap">
-          <h2 id="footer-nav-heading" class="footer-heading">Mapa</h2>
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="ftr__cta">
+        <div>
+          <h2 class="h2" data-split>Vamos <em>conversar?</em></h2>
+          <p data-reveal>Conta-nos o teu desafio.</p>
         </div>
-        <ul class="footer-nav__list">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="sobre.html">Sobre Nós</a></li>
-          <li><a href="sobre.html#equipa">Equipa</a></li>
-          <li><a href="servicos.html">Serviços</a></li>
-          <li><a href="projetos.html">Projetos</a></li>
-          <li><a href="community.html">Community</a></li>
-          <li><a href="recrutamento.html">Recrutamento</a></li>
-          <li><a href="contacto.html">Contacto</a></li>
-        </ul>
-      </nav>
-      <div class="footer-cta">
-        <h2 id="footer-cta-heading" class="footer-heading">Vamos começar?</h2>
-        <p class="footer-cta__copy">Conta-nos o teu desafio.</p>
-        <a href="contacto.html" class="footer-cta__btn">Agendar reunião</a>
+        <a class="btn btn--peach" href="contacto.html">Contactar <span class="btn__ico" aria-hidden="true">→</span></a>
+      </div>
+      <div class="ftr__grid">
+        <a class="ftr__brand" href="index.html" aria-label="CO:RA — Home">
+          <img src="logocurto.png" alt="" width="195" height="186" loading="lazy" decoding="async" />
+          <strong>Create Opportunities, Raise Ambitions.</strong>
+          <small>Porto Students' Digital Innovation</small>
+        </a>
+        <nav class="ftr__nav" aria-labelledby="ftr-explorar">
+          <h2 id="ftr-explorar">Explorar</h2>
+          <ul>
+            <li><a class="link-line" href="index.html">Home</a></li>
+            <li><a class="link-line" href="sobre.html">Sobre Nós</a></li>
+            <li><a class="link-line" href="equipa.html">Equipa</a></li>
+            <li><a class="link-line" href="servicos.html">Serviços</a></li>
+            <li><a class="link-line" href="projetos.html">Projetos</a></li>
+            <li><a class="link-line" href="community.html">Community</a></li>
+            <li><a class="link-line" href="recrutamento.html">Recrutamento</a></li>
+            <li><a class="link-line" href="contacto.html">Contacto</a></li>
+          </ul>
+        </nav>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p class="footer-copy">© 2026 CO:RA · Universidade Católica Portuguesa</p>
+    <div class="wrap ftr__bottom">
+      <small>© 2026 CO:RA. Todos os direitos reservados.</small>
+      <button class="ftr__top" type="button" data-top aria-label="Voltar ao topo">↑</button>
     </div>
   </footer>
+  <script src="js/i18n-en.js" defer></script>
+  <script src="js/i18n.js" defer></script>
   <script src="js/site.js" defer></script>
 </body>
 </html>
