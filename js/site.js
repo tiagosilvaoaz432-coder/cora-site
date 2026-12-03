@@ -317,6 +317,81 @@
     sync();
   });
 
+  /* ---------- Carrossel de fotografias ---------- */
+  document.querySelectorAll("[data-gal]").forEach(function (gal) {
+    var track = gal.querySelector("[data-gal-track]");
+    if (!track) return;
+    var slides = Array.prototype.slice.call(track.children);
+    var total = slides.length;
+    if (!total) return;
+    var prev = gal.querySelector("[data-gal-prev]");
+    var next = gal.querySelector("[data-gal-next]");
+    var count = gal.querySelector("[data-gal-count]");
+    var bar = gal.querySelector("[data-gal-bar]");
+    var current = -1;
+
+    var pad = function (n) {
+      return (n < 10 ? "0" : "") + n;
+    };
+    /* Posição de scroll em que cada foto fica alinhada à esquerda */
+    var posOf = function (i) {
+      return slides[i].offsetLeft - slides[0].offsetLeft;
+    };
+    var nearest = function () {
+      var x = track.scrollLeft;
+      if (x >= track.scrollWidth - track.clientWidth - 2) return total - 1;
+      var best = 0;
+      for (var i = 1; i < total; i++) {
+        if (Math.abs(posOf(i) - x) < Math.abs(posOf(best) - x)) best = i;
+      }
+      return best;
+    };
+    var update = function () {
+      var i = nearest();
+      if (i === current) return;
+      current = i;
+      if (count) count.textContent = pad(i + 1) + " / " + pad(total);
+      if (bar) bar.style.transform = "scaleX(" + (i + 1) / total + ")";
+      if (prev) prev.disabled = i === 0;
+      if (next) next.disabled = i === total - 1;
+    };
+    /* Foto pedida pelos botões enquanto o scroll suave ainda decorre */
+    var pending = null;
+    var go = function (step) {
+      var from = pending !== null ? pending : nearest();
+      var i = Math.max(0, Math.min(total - 1, from + step));
+      pending = i;
+      track.scrollTo({ left: posOf(i), behavior: reduced ? "auto" : "smooth" });
+    };
+
+    if (prev) prev.addEventListener("click", function () { go(-1); });
+    if (next) next.addEventListener("click", function () { go(1); });
+
+    var raf = 0;
+    var settle = 0;
+    track.addEventListener(
+      "scroll",
+      function () {
+        clearTimeout(settle);
+        settle = setTimeout(function () {
+          pending = null;
+          update();
+        }, 140);
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          update();
+        });
+      },
+      { passive: true }
+    );
+    window.addEventListener("resize", function () {
+      current = -1;
+      update();
+    });
+    update();
+  });
+
   /* ---------- Voltar ao topo ---------- */
   document.querySelectorAll("[data-top]").forEach(function (btn) {
     btn.addEventListener("click", function () {

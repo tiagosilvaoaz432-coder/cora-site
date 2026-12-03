@@ -3580,3 +3580,130 @@ p {
     margin-left: 0.6rem;
   }
 }
+
+/* ==========================================================================
+   Carrossel de fotografias (Projetos · Impact in Action)
+   ========================================================================== */
+.gal {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+.gal__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.gal__title {
+  margin-top: 1rem;
+}
+
+.gal__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.gal__count {
+  margin-right: 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.gal__btn {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: transparent;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.35s var(--ease), color 0.35s var(--ease), opacity 0.35s;
+}
+
+.gal__btn:hover,
+.gal__btn:focus-visible {
+  background: var(--ink);
+  color: #fff;
+}
+
+.gal__btn:disabled {
+  opacity: 0.28;
+  background: transparent;
+  color: var(--ink);
+  cursor: default;
+}
+
+/* A faixa sai da grelha até à margem do ecrã, mas cada foto alinha com o texto */
+.gal__track {
+  --edge: max(var(--gutter), calc((100% - var(--max)) / 2));
+  display: flex;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  padding-inline: var(--edge);
+  scroll-padding-inline: var(--edge);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.gal__track::-webkit-scrollbar {
+  display: none;
+}
+
+.gal__track:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.gal__slide {
+  flex: 0 0 min(82%, 56rem, 105vh);
+  margin: 0;
+  scroll-snap-align: start;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--grey);
+}
+
+.gal__slide img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.gal__bar {
+  height: 2px;
+  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  background: var(--line);
+  overflow: hidden;
+}
+
+.gal__bar span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform: scaleX(0.1);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease);
+}
+
+@media (max-width: 760px) {
+  .gal__slide {
+    flex-basis: 88%;
+  }
+
+  .gal__btn {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+}
