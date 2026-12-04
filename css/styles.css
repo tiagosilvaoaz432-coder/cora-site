@@ -3644,6 +3644,34 @@ p {
   cursor: default;
 }
 
+.gal__btn[hidden] {
+  display: none;
+}
+
+.gal__play svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gal__play .gal__ico-play {
+  display: none;
+  fill: currentColor;
+  stroke-width: 1.5;
+}
+
+.gal__play.is-paused .gal__ico-play {
+  display: block;
+}
+
+.gal__play.is-paused .gal__ico-pause {
+  display: none;
+}
+
 /* A faixa sai da grelha até à margem do ecrã, mas cada foto alinha com o texto */
 .gal__track {
   --edge: max(var(--gutter), calc((100% - var(--max)) / 2));

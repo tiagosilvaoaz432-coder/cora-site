@@ -265,6 +265,8 @@ window.CORA_EN = {
   "junto ao mar.": "by the sea.",
   "Fotografia anterior": "Previous photo",
   "Fotografia seguinte": "Next photo",
+  "Pausar fotografias": "Pause photos",
+  "Retomar fotografias": "Play photos",
   "Grupo de voluntários a acenar junto ao mar, com os sacos do lixo recolhido": "Group of volunteers waving by the sea, with the bags of collected litter",
   "Voluntário a sorrir ao telemóvel junto ao mar": "Volunteer smiling on the phone by the sea",
   "Voluntária a apanhar lixo na areia": "Volunteer picking up litter on the sand",

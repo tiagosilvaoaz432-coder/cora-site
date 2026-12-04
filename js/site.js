@@ -357,15 +357,97 @@
     };
     /* Foto pedida pelos botões enquanto o scroll suave ainda decorre */
     var pending = null;
-    var go = function (step) {
-      var from = pending !== null ? pending : nearest();
-      var i = Math.max(0, Math.min(total - 1, from + step));
+    var goTo = function (i) {
       pending = i;
       track.scrollTo({ left: posOf(i), behavior: reduced ? "auto" : "smooth" });
     };
+    var go = function (step) {
+      var from = pending !== null ? pending : nearest();
+      goTo(Math.max(0, Math.min(total - 1, from + step)));
+    };
 
-    if (prev) prev.addEventListener("click", function () { go(-1); });
-    if (next) next.addEventListener("click", function () { go(1); });
+    /* Passagem automática: pára com o rato por cima, com foco de teclado,
+       fora do ecrã, com o separador escondido ou no botão de pausa.
+       Quem pede menos movimento no sistema não tem passagem automática. */
+    var DELAY = 4000;
+    var play = gal.querySelector("[data-gal-play]");
+    var canPlay = !reduced && total > 1;
+    var paused = false;
+    var hovering = false;
+    var focused = false;
+    var touching = false;
+    var visible = !("IntersectionObserver" in window);
+    var timer = 0;
+
+    var schedule = function () {
+      clearTimeout(timer);
+      if (!canPlay || paused || hovering || focused || touching || !visible || document.hidden) return;
+      timer = setTimeout(function () {
+        var from = pending !== null ? pending : nearest();
+        goTo(from >= total - 1 ? 0 : from + 1);
+        schedule();
+      }, DELAY);
+    };
+
+    if (prev) prev.addEventListener("click", function () { go(-1); schedule(); });
+    if (next) next.addEventListener("click", function () { go(1); schedule(); });
+
+    if (canPlay) {
+      if (play) {
+        play.hidden = false;
+        play.addEventListener("click", function () {
+          paused = !paused;
+          play.classList.toggle("is-paused", paused);
+          play.setAttribute("aria-label", T(paused ? "Retomar fotografias" : "Pausar fotografias"));
+          schedule();
+        });
+      }
+      gal.addEventListener("pointerenter", function (e) {
+        if (e.pointerType !== "mouse") return;
+        hovering = true;
+        schedule();
+      });
+      gal.addEventListener("pointerleave", function (e) {
+        if (e.pointerType !== "mouse") return;
+        hovering = false;
+        schedule();
+      });
+      gal.addEventListener("focusin", function (e) {
+        var kb = true;
+        try {
+          kb = e.target.matches(":focus-visible");
+        } catch (err) {
+          /* browsers antigos: trata qualquer foco como teclado */
+        }
+        focused = kb;
+        schedule();
+      });
+      gal.addEventListener("focusout", function (e) {
+        if (gal.contains(e.relatedTarget)) return;
+        focused = false;
+        schedule();
+      });
+      track.addEventListener("touchstart", function () {
+        touching = true;
+        schedule();
+      }, { passive: true });
+      track.addEventListener("touchend", function () {
+        touching = false;
+        schedule();
+      }, { passive: true });
+      track.addEventListener("wheel", schedule, { passive: true });
+      document.addEventListener("visibilitychange", schedule);
+      if (!visible) {
+        new IntersectionObserver(
+          function (entries) {
+            visible = entries[0].isIntersecting;
+            schedule();
+          },
+          { threshold: 0.35 }
+        ).observe(track);
+      }
+      schedule();
+    }
 
     var raf = 0;
     var settle = 0;
