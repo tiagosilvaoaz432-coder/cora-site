@@ -2094,6 +2094,47 @@ p {
   vector-effect: non-scaling-stroke;
 }
 
+/* Versão com fotografia: a foto de grupo ocupa o cartão e os símbolos ficam a branco */
+.feature__visual--photo {
+  background: var(--ink);
+}
+
+.feature__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 70%;
+}
+
+/* No cartão 4:3 aproxima a foto para o grupo encher a largura */
+@media (min-width: 961px) {
+  .feature__photo {
+    transform: scale(1.14);
+    transform-origin: 50% 10%;
+  }
+}
+
+.feature__visual--photo .feature__stack {
+  filter: drop-shadow(0 0.2rem 0.9rem rgb(0 0 0 / 0.35));
+}
+
+.feature__visual--photo .feature__cora {
+  filter: invert(1);
+}
+
+.feature__visual--photo .feature__x,
+.feature__visual--photo .feature__foca,
+.feature__visual--photo .feature__foca path {
+  stroke: #fff;
+}
+
+.feature__visual--photo .feature__foca path {
+  fill: #fff;
+}
+
 .stages {
   position: relative;
 }
