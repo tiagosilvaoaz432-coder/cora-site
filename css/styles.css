@@ -2118,7 +2118,6 @@ p {
 }
 
 .feature__visual--photo .feature__stack {
-  opacity: 0.7;
   filter: drop-shadow(0 0.2rem 0.9rem rgb(0 0 0 / 0.35));
 }
 
