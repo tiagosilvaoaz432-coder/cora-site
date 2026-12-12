@@ -3623,6 +3623,79 @@ p {
 }
 
 /* ==========================================================================
+   Popup do evento
+   ========================================================================== */
+.evpop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(0 0 0 / 0.6);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s var(--ease), visibility 0.35s;
+}
+
+.evpop.on {
+  opacity: 1;
+  visibility: visible;
+}
+
+.evpop__card {
+  position: relative;
+  width: min(92vw, 34rem, calc((100svh - 2rem) * 0.8));
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.35);
+  transform: translateY(16px) scale(0.98);
+  transition: transform 0.45s var(--ease);
+}
+
+.evpop.on .evpop__card {
+  transform: none;
+}
+
+.evpop__card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Zona clicável sobre o botão "Inscreve-te" da imagem */
+.evpop__cta {
+  position: absolute;
+  left: 7.3%;
+  right: 7.3%;
+  top: 86.9%;
+  height: 7.2%;
+}
+
+.evpop__close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 2;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.evpop__cta:focus-visible,
+.evpop__close:focus-visible {
+  outline: 3px solid var(--peach);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
    Carrossel de fotografias (Projetos · Impact in Action)
    ========================================================================== */
 .gal {
